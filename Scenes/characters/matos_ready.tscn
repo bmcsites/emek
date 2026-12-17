@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://r6xqv65twax"]
-
-[ext_resource type="PackedScene" uid="uid://638i72131ksc" path="res://Assets/characters/animation/matos/matos-ready.glb" id="1_4wids"]
-
-[node name="matos-ready" unique_id=505261218 instance=ExtResource("1_4wids")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)

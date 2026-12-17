@@ -109,4 +109,4 @@ func _on_retry_button_pressed() -> void:
 	ui_overlay.visible = false
 
 func _on_exit_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+	get_tree().change_scene_to_file("res://Scenes/yard/room515.tscn")

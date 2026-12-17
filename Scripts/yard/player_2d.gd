@@ -44,8 +44,10 @@ var _jump_t := -1.0                   ## < 0 means on the ground
 
 func _ready() -> void:
 	var id := "matos"
-	if GameState.selected_character != null and is_instance_valid(GameState.selected_character):
-		id = str(GameState.selected_character.name)
+	# selected_name_eng is a plain string, so it survives scene changes
+	# (selected_character is the selection screen's button, freed once that screen closes)
+	if ART.has(GameState.selected_name_eng):
+		id = GameState.selected_name_eng
 	if test_character != "":
 		id = test_character
 	body.centered = false

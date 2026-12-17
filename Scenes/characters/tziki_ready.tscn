@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bfrvie3v1e3xq"]
-
-[ext_resource type="PackedScene" uid="uid://c4hwfbwqai3x8" path="res://Assets/characters/animation/tziki/tziki-ready.glb" id="1_5qxfq"]
-
-[node name="tziki-ready" unique_id=1675495016 instance=ExtResource("1_5qxfq")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)

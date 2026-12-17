@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://bdqmynojosnw0" path="res://Assets/Sounds/jump-funny.mp3" id="5_76sr6"]
 [ext_resource type="Texture2D" uid="uid://bf7oob4yr2p8h" path="res://Assets/single/bubble-chat-info.png" id="6_qu7hr"]
 [ext_resource type="AudioStream" uid="uid://ci15uchm8iyjv" path="res://Assets/Sounds/catch.mp3" id="6_x0hok"]
-[ext_resource type="AudioStream" uid="uid://bg71vcvy40nk8" path="res://Assets/Sounds/Under-the-Big-Top.wav" id="7_x0hok"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/Under-the-Big-Top.ogg" id="7_x0hok"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqh4f"]
 size = Vector2(147, 386)
