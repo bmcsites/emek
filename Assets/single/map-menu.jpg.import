@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/map-menu.jpg-9f0d7e42d4c60f86ae598d5d3f7e8000
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
