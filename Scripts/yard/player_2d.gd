@@ -69,6 +69,8 @@ func set_character(id: String) -> void:
 	if not ART.has(id):
 		id = "matos"
 	character_id = id
+	# the character walking around is the one the mini-games use (also after F2 in tests)
+	GameState.selected_name_eng = id
 	_walk_frames.clear()
 	_dance_frames.clear()
 	_idle_t = 0.0

@@ -6,7 +6,7 @@ extends Node2D
 ##   "<screen>|<spawn>"           e.g. "gate|from_cort"
 ##   "<screen>|<spawn>|<return>"  also remembers <return> as the spawn to use when coming back
 ##   "<screen>|@return"           use the remembered spawn (falls back to the first spawn of that screen)
-## <screen> is a scene name in res://Scenes/yard/. Spawn points are Marker2D children of "Spawns";
+## <screen> is a scene name in res://Scenes/yard/, or a full "res://..." path for a non-yard scene (e.g. a mini-game). Spawn points are Marker2D children of "Spawns";
 ## A marker named "start_<character id>" is used when the screen opens with no spawn (game start).
 ## a marker's metadata "facing" (1 or -1) sets which way the player looks on arrival.
 
@@ -86,7 +86,8 @@ func _leave(target: String) -> void:
 	player.set_process(false)
 	var tw := create_tween()
 	tw.tween_property(_fade, "modulate:a", 1.0, FADE_TIME)
-	tw.tween_callback(func(): get_tree().change_scene_to_file(SCREEN_DIR % parts[0]))
+	var path: String = parts[0] if parts[0].begins_with("res://") else SCREEN_DIR % parts[0]
+	tw.tween_callback(func(): get_tree().change_scene_to_file(path))
 
 
 func _unhandled_input(event: InputEvent) -> void:

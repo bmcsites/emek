@@ -1,4 +1,21 @@
 extends Node2D
+## One fighter in the fight mini-game (battle_scene). The same script runs the player and the
+## computer opponent (AI). Fighters always face each other.
+##
+## Player keys: A/D or Left/Right to move, Space to kick, W or Up to jump-kick
+## (with a direction held, the jump-kick also leaps forward).
+##
+## Hits are decided by distance: a kick lands when the opponent is within attack_range
+## (centre to centre). The old HitBox Area2D sat off the body (offset to the lower right),
+## so it is no longer used for hits.
+
+signal died(fighter)
+
+const SCREEN_MARGIN := 110.0
+
+@export var attack_range := 230.0   ## centre-to-centre distance at which a kick lands
+@export var kick_damage := 10
+@export var jump_kick_damage := 15
 
 var _is_player_controlled := false
 var sprite: AnimatedSprite2D
@@ -7,18 +24,21 @@ var health := 100
 var _opponent: Node2D = null
 var move_direction := 0
 var is_attacking := false
-var jump_height := -50.0
-var jump_duration := 0.8
 var jump_pressed := false
 var is_jumping := false
-var can_move := true  # משתנה חדש לבקרת תנועה
+var can_move := true
+var is_dead := false
 var kick_sound: AudioStreamPlayer
 var hit_sound: AudioStreamPlayer
-var scream_sound: AudioStreamPlayer
 var jumpkick_sound: AudioStreamPlayer
+var move_speed := 260.0
+
+# AI
 var ai_state := "idle"
-var ai_timer := 0.0
-var move_speed := 200.0  # מהירות תנועה
+var ai_timer := 0.0        ## time until the next decision
+var _attack_cd := 0.0      ## time until the AI may attack again
+var ai_speed := 230.0
+
 
 func _ready():
 	sprite = $AnimatedSprite2D
@@ -26,43 +46,26 @@ func _ready():
 		push_error("AnimatedSprite2D לא נמצא!")
 		return
 
-	await get_tree().process_frame  # מחכה מסגרת אחת כדי לוודא ש־sprite_frames נטען
-	
-	kick_sound = AudioStreamPlayer.new()
-	kick_sound.stream = preload("res://Assets/Sounds/kick.mp3")
-	add_child(kick_sound)
+	await get_tree().process_frame  # wait one frame so sprite_frames is loaded
 
-	hit_sound = AudioStreamPlayer.new()
-	hit_sound.stream = preload("res://Assets/Sounds/hit.mp3")
-	add_child(hit_sound)
+	kick_sound = _make_sound(preload("res://Assets/Sounds/kick.mp3"))
+	hit_sound = _make_sound(preload("res://Assets/Sounds/hit.mp3"))
+	jumpkick_sound = _make_sound(preload("res://Assets/Sounds/kick.mp3"))
 
-	scream_sound = AudioStreamPlayer.new()
-	scream_sound.stream = preload("res://Assets/Sounds/scream.mp3")
-	add_child(scream_sound)
-	
-	jumpkick_sound = AudioStreamPlayer.new()
-	jumpkick_sound.stream = preload("res://Assets/Sounds/kick.mp3")  # נניח שזה אותו הסאונד כמו kick
-	add_child(jumpkick_sound)
-	
 	if not sprite.sprite_frames:
 		push_error("SpriteFrames לא נטען עדיין!")
 		return
+	sprite.play("idle")
+	sprite.animation_finished.connect(_on_animation_finished)
+	ai_timer = randf_range(0.2, 0.6)
 
-	if sprite.sprite_frames.has_animation("idle"):
-		sprite.play("idle")
-	else:
-		push_error("לא קיימת אנימציה בשם 'idle'!")
 
-	# כאן אנחנו מתחברים לסיום האנימציה
-	if sprite.sprite_frames:
-		sprite.animation_finished.connect(_on_animation_finished)
+func _make_sound(stream: AudioStream) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	add_child(p)
+	return p
 
-	if _is_player_controlled:
-		print("Player 1 מוכן (שחקן נשלט)")
-	else:
-		print("Player 2 מוכן (AI)")
-
-	setup_hitbox()
 
 func set_can_move(value: bool) -> void:
 	can_move = value
@@ -79,254 +82,233 @@ func set_health_bar(bar):
 func set_opponent(opponent: Node2D) -> void:
 	_opponent = opponent
 
+
+func _fight_over() -> bool:
+	return is_dead or _opponent == null or _opponent.is_dead
+
+
 func _process(delta):
-	if not sprite or not sprite.sprite_frames:
+	if not sprite or not sprite.sprite_frames or is_dead:
 		return
 
 	if _opponent:
 		sprite.flip_h = _opponent.global_position.x < global_position.x
 
+	if _fight_over():
+		if not is_attacking and not is_jumping:
+			_play("idle")
+		return
+
 	if _is_player_controlled:
-		# שליטה של שחקן
 		if not is_attacking and not is_jumping and can_move:
-			if move_direction != 0:
-				position.x += move_direction * move_speed * delta
-				if sprite.animation != "run" or not sprite.is_playing():
-					sprite.play("run")
+			var dir := move_direction
+			if Input.is_key_pressed(KEY_LEFT):
+				dir = -1
+			elif Input.is_key_pressed(KEY_RIGHT):
+				dir = 1
+			if dir != 0:
+				position.x += dir * move_speed * delta
+				_play("run")
 			else:
-				if sprite.animation != "idle" or not sprite.is_playing():
-					sprite.play("idle")
+				_play("idle")
 	else:
-		# שליטה של AI
 		handle_ai(delta)
+
+	position.x = clamp(position.x, SCREEN_MARGIN, get_viewport_rect().size.x - SCREEN_MARGIN)
+
+
+func _play(anim: String) -> void:
+	if sprite.animation != anim or not sprite.is_playing():
+		sprite.play(anim)
 
 
 func _unhandled_input(event):
-	if not _is_player_controlled or not (event is InputEventKey):
+	if not _is_player_controlled or not (event is InputEventKey) or event.echo:
+		return
+	if _fight_over():
 		return
 
 	if event.pressed:
 		match event.keycode:
 			KEY_A:
 				move_direction = -1
-				if not is_attacking and not is_jumping and can_move:
-					sprite.play("run")  # מפעיל מחדש את אנימציית הריצה
 			KEY_D:
 				move_direction = 1
-				if not is_attacking and not is_jumping and can_move:
-					sprite.play("run")  # מפעיל מחדש את אנימציית הריצה
-			KEY_W:
+			KEY_W, KEY_UP:
 				if not jump_pressed:
 					jump_pressed = true
-					if Input.is_key_pressed(KEY_A):
+					if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
 						jump_kick(-1)
-					elif Input.is_key_pressed(KEY_D):
+					elif Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
 						jump_kick(1)
 					else:
 						jump_kick()
 			KEY_SPACE:
 				attack()
-	else:  # מקש שוחרר
-		if event.keycode in [KEY_A, KEY_D]:
+	else:
+		if (event.keycode == KEY_A and move_direction == -1) or (event.keycode == KEY_D and move_direction == 1):
 			move_direction = 0
-			if not is_attacking and not is_jumping:
-				sprite.play("idle")
-		elif event.keycode == KEY_W:
+		elif event.keycode in [KEY_W, KEY_UP]:
 			jump_pressed = false
 
-func setup_hitbox():
-	var hitbox := $HitBox
-	var shape := $HitBox/CollisionShape2D
 
-	if not hitbox or not shape:
-		push_error("HitBox או CollisionShape2D לא נמצאו!")
+## A kick lands when the opponent is close enough (fighters always face each other).
+func check_hit(damage: int) -> void:
+	if _fight_over():
 		return
-
-	var rect_shape := RectangleShape2D.new()
-	rect_shape.size = Vector2(333 * 0.5, 371 * 0.7)  # בערך 100x185
-	shape.shape = rect_shape
-
-	# מיקום hitbox: מעט קדימה ולמטה
-	hitbox.position = Vector2(333 * 0.5, 371 * 0.5)
-
-func check_hit():
-	if not _opponent:
-		return
-
-	var hitbox = $HitBox
-	if not hitbox:
-		return
-
-	var overlaps = hitbox.get_overlapping_areas()
-	for area in overlaps:
-		if area.get_parent() == _opponent:
-			print("🎯 פגיעה ביריב דרך אזור!")
-			_opponent.take_damage(10)
-			break 
+	var dx: float = abs(_opponent.global_position.x - global_position.x)
+	if dx <= attack_range:
+		_opponent.take_damage(damage, self)
 
 
 func jump_kick(dir := 0):
-	if is_attacking or is_jumping:
+	if is_attacking or is_jumping or _fight_over():
 		return
-
 	is_attacking = true
 	is_jumping = true
 	can_move = false
 
-	var base_height := -80
-	var base_distance := 50
-	var jump_h := base_height
-	var jump_d := base_distance
-
+	var jump_h := -80.0
 	if dir != 0:
 		jump_h *= 1.5
-		jump_d *= 2
-		position.x += dir * jump_d
+		position.x += dir * 100.0
 
-	var original_y = position.y
-	var jump_y = clamp(original_y + jump_h, 100, original_y)
-	position.y = jump_y
+	var original_y := position.y
+	position.y = clamp(original_y + jump_h, 100.0, original_y)
 
 	if jumpkick_sound:
 		jumpkick_sound.play()
 
-	if sprite.sprite_frames.has_animation("jump_kick"):
-		sprite.play("jump_kick")
-		await get_tree().create_timer(0.1).timeout
-		check_hit()
-		await sprite.animation_finished
-		sprite.stop()
+	sprite.play("jump_kick")
+	await get_tree().create_timer(0.15).timeout
+	check_hit(jump_kick_damage)
+	await sprite.animation_finished
+	sprite.stop()
 
-	var tween = get_tree().create_tween()
+	var tween := create_tween()
 	tween.tween_property(self, "position:y", original_y, 0.4)
 	await tween.finished
 
 	is_attacking = false
 	is_jumping = false
 	can_move = true
-	sprite.play("idle")
+	if not is_dead:
+		sprite.play("idle")
 
 
 func attack():
-	if is_attacking or is_jumping:
+	if is_attacking or is_jumping or _fight_over():
 		return
 	is_attacking = true
 	can_move = false
+	kick_sound.play()
+	sprite.play("kick")
+	await get_tree().create_timer(0.15).timeout
+	check_hit(kick_damage)
 
-	if sprite.sprite_frames.has_animation("kick"):
-		kick_sound.play()
-		sprite.play("kick")
-
-	# מחכים קצת כדי לאפשר לאנימציה להתחיל ואז בודקים פגיעה
-	await get_tree().create_timer(0.1).timeout
-	check_hit()
 
 func _on_animation_finished():
-	# מגיב לאירוע סיום אנימציה
-	if sprite.animation in ["kick", "jump_kick"] and is_attacking:
+	if sprite.animation == "kick" and is_attacking:
 		is_attacking = false
-		can_move = true  # מחזיר את היכולת לזוז
-		if not is_jumping:
+		can_move = true
+		if not is_jumping and not is_dead:
 			sprite.play("idle")
 
-func take_damage(amount):
-	# הורדת חיים
-	health = clamp(health - amount, 0, 100)
-	print("🩸 חיים נוכחיים:", health)
 
-	# סאונד פגיעה
+func take_damage(amount: int, attacker: Node2D = null):
+	if is_dead:
+		return
+	health = clamp(health - amount, 0, 100)
 	if hit_sound:
 		hit_sound.play()
-
-	# עדכון ה־ProgressBar
 	if _health_bar:
 		_health_bar.value = health
-	else:
-		print("❌ אין HealthBar מחובר לדמות!")
 
-	# השמעת "Finish Him" פעם אחת בלבד אם מתחת ל-10 חיים
-	if health <= 10 and not has_node("finish_played"):
-		var finish_marker = Node.new()
-		finish_marker.name = "finish_played"
-		add_child(finish_marker)
+	# small knock-back away from the attacker
+	if attacker:
+		var away: float = sign(global_position.x - attacker.global_position.x)
+		var tw := create_tween()
+		tw.tween_property(self, "position:x", position.x + away * 45.0, 0.12)
 
-		var finish_sound = AudioStreamPlayer.new()
-		finish_sound.stream = preload("res://Assets/Sounds/finish-him.mp3")
-		add_child(finish_sound)
-		finish_sound.play()
+	# the AI sometimes backs off after being hit
+	if not _is_player_controlled and randf() < 0.35:
+		ai_state = "retreat"
+		ai_timer = randf_range(0.3, 0.6)
 
-	# השמעת צרחה ומוות
+	# "Finish him" once, under 10 health
+	if health <= 10 and health > 0 and not has_meta("finish_played"):
+		set_meta("finish_played", true)
+		_make_sound(preload("res://Assets/Sounds/finish-him.mp3")).play()
+
 	if health <= 0:
-		if not has_node("scream_played"):
-			var scream_marker = Node.new()
-			scream_marker.name = "scream_played"
-			add_child(scream_marker)
-
-			var scream_sound = AudioStreamPlayer.new()
-			scream_sound.stream = preload("res://Assets/Sounds/scream.mp3")
-			add_child(scream_sound)
-			scream_sound.play()
-
+		_make_sound(preload("res://Assets/Sounds/scream.mp3")).play()
 		die()
 
+
 func die():
-	if sprite and sprite.animation != "death":
-		sprite.play("death")
-		set_process(false)
-
-		await get_tree().create_timer(1.0).timeout
-
-		var fatality_sound = AudioStreamPlayer.new()
-		fatality_sound.stream = preload("res://Assets/Sounds/fatality.mp3")
-		add_child(fatality_sound)
-		fatality_sound.play()
+	if is_dead:
+		return
+	is_dead = true
+	is_attacking = false
+	sprite.play("death")
+	await get_tree().create_timer(1.0).timeout
+	_make_sound(preload("res://Assets/Sounds/fatality.mp3")).play()
+	died.emit(self)
 
 
+## Computer opponent. A decision is made every 0.4-1.0 s; between decisions the chosen
+## state keeps running every frame (the old version moved for a single frame per decision,
+## so the opponent hardly moved and never got close enough to attack).
 func handle_ai(delta):
 	if is_attacking or is_jumping or not can_move:
 		return
 
 	ai_timer -= delta
-	if ai_timer > 0:
-		return
+	_attack_cd -= delta
+	var dx: float = _opponent.global_position.x - global_position.x
+	var dist: float = abs(dx)
+	var dir: float = sign(dx)
 
-	var distance = global_position.distance_to(_opponent.global_position)
-
-	# בוחר מצב לפי מרחק ומצב בריאות
-	if health < 20 and distance < 200:
-		ai_state = "retreat"
-	elif distance > 150:
-		ai_state = "approach"
-	elif randi() % 100 < 30:
-		ai_state = "attack"
-	else:
-		ai_state = "idle"
+	if ai_timer <= 0.0:
+		ai_timer = randf_range(0.4, 1.0)
+		var r := randf()
+		if dist > attack_range:
+			ai_state = "jump_in" if (dist < 420.0 and r < 0.15) else "approach"
+		elif health < 30 and r < 0.3:
+			ai_state = "retreat"
+		elif r < 0.6:
+			ai_state = "attack"
+		elif r < 0.8:
+			ai_state = "wait"
+		else:
+			ai_state = "retreat"
 
 	match ai_state:
-		"idle":
-			if sprite.animation != "idle" or not sprite.is_playing():
-				sprite.play("idle")
-
 		"approach":
-			var dir = sign(_opponent.global_position.x - global_position.x)
-			position.x += dir * move_speed * delta
-			sprite.play("run")
-
-		"retreat":
-			var dir = sign(global_position.x - _opponent.global_position.x)
-			position.x += dir * move_speed * delta
-			sprite.play("run")
-
-		"attack":
-			if randi() % 100 < 60:
-				attack()
+			if dist > attack_range * 0.8:
+				position.x += dir * ai_speed * delta
+				_play("run")
 			else:
-				var dir = sign(_opponent.global_position.x - global_position.x)
-				jump_kick(dir)
-
-	# מוודא שלא יוצאים מהמסך
-	var screen_width = get_viewport_rect().size.x
-	position.x = clamp(position.x, 20, screen_width - 20)
-
-	# טיימר עד לפעולה הבאה
-	ai_timer = randf_range(0.4, 0.8)
+				ai_state = "attack"
+		"retreat":
+			position.x -= dir * ai_speed * 0.8 * delta
+			_play("run")
+		"attack":
+			if dist > attack_range:
+				position.x += dir * ai_speed * delta
+				_play("run")
+			elif _attack_cd <= 0.0:
+				_attack_cd = randf_range(0.6, 1.3)
+				ai_state = "wait"
+				if randf() < 0.75:
+					attack()
+				else:
+					jump_kick(int(dir))
+			else:
+				_play("idle")
+		"jump_in":
+			ai_state = "wait"
+			_attack_cd = randf_range(0.6, 1.0)
+			jump_kick(int(dir))
+		_:
+			_play("idle")

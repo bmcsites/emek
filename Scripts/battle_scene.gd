@@ -1,5 +1,7 @@
 extends Node2D
 
+const RETURN_SCENE := "res://Scenes/yard/club.tscn"
+
 @onready var start_label: Label = $UI/StartLabel
 @onready var start_audio: AudioStreamPlayer = $startEnd
 @onready var player1_ui = $topUI/player1_UI
@@ -8,6 +10,8 @@ extends Node2D
 func _ready():
 	var all_names = ["tziki", "poti", "matos"]
 	var player1_name = GameState.selected_name_eng
+	if not player1_name in all_names:
+		player1_name = "matos"
 	var remaining = all_names.filter(func(n): return n != player1_name)
 	var player2_name = remaining[randi() % remaining.size()]
 	
@@ -42,6 +46,8 @@ func _ready():
 
 	$Player1.set_opponent($Player2)
 	$Player2.set_opponent($Player1)
+	$Player1.died.connect(_on_fighter_died)
+	$Player2.died.connect(_on_fighter_died)
 
 	# ❄️ מקפיא תנועה זמנית
 	$Player1.set_can_move(false)
@@ -62,6 +68,21 @@ func _ready():
 	start_label.visible = false
 	$Player1.set_can_move(true)
 	$Player2.set_can_move(true)
+
+
+## When a fighter dies: show who won, save the result and go back to the club,
+## in front of the round building ("from_battle").
+func _on_fighter_died(fighter) -> void:
+	var won: bool = fighter == $Player2
+	var me: String = GameState.selected_name_eng
+	if not GameState.mini_games_results.has(me):
+		GameState.mini_games_results[me] = {}
+	GameState.mini_games_results[me]["fight"] = {"won": won}
+	start_label.text = "ניצחת!" if won else "הפסדת..."
+	start_label.visible = true
+	await get_tree().create_timer(3.0).timeout
+	load("res://Scripts/yard/yard_screen.gd").next_spawn = "from_battle"
+	get_tree().change_scene_to_file(RETURN_SCENE)
 
 
 func load_sprite_frames(path: String) -> SpriteFrames:
