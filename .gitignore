@@ -2506,3 +2506,6 @@
 /Assets/sky/museumplein_4k.hdr.import
 /Scenes/battle_scene.tscn7509122988.tmp
 /Scenes/overlay_menu.tscn1576368509.tmp
+
+# Blender backup files
+*.blend1

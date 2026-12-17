@@ -10,9 +10,9 @@ Steps:
  5. new UVs on low, bake base colour + normal from the posed original
  6. put the pivot at the feet, save .blend, export FBX with embedded textures
 
-Env overrides: TRIS (30000), VOXEL (0.004), STRETCH (2.0), TEX (2048), TPOSE (1)
+Env overrides: TRIS (30000), VOXEL (0.004), STRETCH (2.0), TEX (2048), TPOSE (1), ARM_ANGLE (40), WEIGHTS (auto|transfer)
 """
-import bpy, bmesh, mathutils, os, sys, time
+import bpy, bmesh, math, mathutils, os, sys, time
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 src, out, cid = os.path.abspath(argv[0]), os.path.abspath(argv[1]), argv[2]
@@ -21,6 +21,8 @@ VOXEL = float(os.environ.get('VOXEL', '0.004'))
 STRETCH = float(os.environ.get('STRETCH', '2.0'))
 TEX = int(os.environ.get('TEX', '2048'))
 TPOSE = os.environ.get('TPOSE', '1') == '1'
+ARM_ANGLE = float(os.environ.get('ARM_ANGLE', '40'))  # degrees below horizontal; 0 = T-pose, 45 = A-pose
+WEIGHTS = os.environ.get('WEIGHTS', 'auto')  # transfer = original rig weights, auto = Blender bone heat
 os.makedirs(out, exist_ok=True)
 t0 = time.time()
 def log(*a): print('LOG', *a, f'[{time.time() - t0:.0f}s]')
@@ -56,18 +58,30 @@ log('low tris', tris(low))
 
 # 3. weights + T-pose
 if TPOSE:
-    dt = low.modifiers.new('dt', 'DATA_TRANSFER'); dt.object = high
-    dt.use_vert_data = True; dt.data_types_verts = {'VGROUP_WEIGHTS'}; dt.vert_mapping = 'POLYINTERP_NEAREST'
-    dt.layers_vgroup_select_src = 'ALL'; dt.layers_vgroup_select_dst = 'NAME'
-    only(low); bpy.ops.object.datalayout_transfer(modifier='dt'); bpy.ops.object.modifier_apply(modifier='dt')
-    am = low.modifiers.new('arm', 'ARMATURE'); am.object = arm
+    def transfer_weights(dst, src_obj):
+        dt = dst.modifiers.new('dt', 'DATA_TRANSFER'); dt.object = src_obj
+        dt.use_vert_data = True; dt.data_types_verts = {'VGROUP_WEIGHTS'}; dt.vert_mapping = 'POLYINTERP_NEAREST'
+        dt.layers_vgroup_select_src = 'ALL'; dt.layers_vgroup_select_dst = 'NAME'
+        only(dst); bpy.ops.object.datalayout_transfer(modifier='dt'); bpy.ops.object.modifier_apply(modifier='dt')
+    if WEIGHTS == 'auto':
+        # Blender bone-heat weights on the clean low mesh; the sleeve then follows the arm
+        only(low, arm, active=arm); bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+        for m in [x for x in low.modifiers if x.type == 'ARMATURE']: m.name = 'arm'
+        # give the original the same weights so both deform identically for the bake
+        for m in [x for x in high.modifiers if x.type == 'ARMATURE']: high.modifiers.remove(m)
+        high.vertex_groups.clear(); transfer_weights(high, low)
+        hm = high.modifiers.new('arm', 'ARMATURE'); hm.object = arm
+    else:
+        transfer_weights(low, high)
+        am = low.modifiers.new('arm', 'ARMATURE'); am.object = arm
     rest_area = [p.area for p in low.data.polygons]
     for side in ('Left', 'Right'):
         for b in ('Arm', 'ForeArm', 'Hand'):
             pb = arm.pose.bones[f'mixamorig:{side}{b}']
             bpy.context.view_layer.update()
             v = (pb.tail - pb.head).normalized()
-            q = v.rotation_difference(mathutils.Vector((1 if side == 'Left' else -1, 0, 0)))  # Left arm points to +X in this rig
+            sx = 1 if side == 'Left' else -1  # Left arm points to +X in this rig
+            q = v.rotation_difference(mathutils.Vector((sx * math.cos(math.radians(ARM_ANGLE)), 0, -math.sin(math.radians(ARM_ANGLE)))))
             m = pb.matrix.copy(); head = m.translation.copy()
             nm = q.to_matrix().to_4x4() @ m; nm.translation = head
             pb.matrix = nm
