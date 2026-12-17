@@ -2,9 +2,6 @@
 .godot/
 /android/
 
-# Local secrets (copy Scripts/secrets.example.gd to Scripts/secrets.gd)
-/Scripts/secrets.gd
-
 # Temp files
 *.TMP
 *.tmp
@@ -1779,6 +1776,8 @@
 /Assets/characters/meirav.png.import
 /Assets/characters/miki1.png
 /Assets/characters/miki1.png.import
+/Assets/characters/podol.png
+/Assets/characters/podol.png.import
 /Assets/characters/tav.png
 /Assets/characters/tav.png.import
 /Assets/characters/tziki-mini-game.png
@@ -2485,8 +2484,12 @@
 /Assets/single/MainTex.png.import
 /Assets/single/Props.png
 /Assets/single/Props.png.import
+/Assets/single/bg.jpg
+/Assets/single/bg.jpg.import
 /Assets/single/bubble-chat.png
 /Assets/single/bubble-chat.png.import
+/Assets/single/bubble-chat3.png
+/Assets/single/bubble-chat3.png.import
 /Assets/single/main-menu-bg.jpg
 /Assets/single/main-menu-bg.jpg.import
 /Assets/single/window.png

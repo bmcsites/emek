@@ -22,7 +22,6 @@
 [ext_resource type="PackedScene" uid="uid://bnbwpquhpr6f4" path="res://Scenes/rooms/games/fight/battle_scene.tscn" id="12_ee4r6"]
 [ext_resource type="PackedScene" uid="uid://cki62axi0uoev" path="res://generator_shed.tscn" id="13_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://cje40yo70iw14" path="res://Assets/single/genie_lamp/lamp.glb" id="18_b3802"]
-[ext_resource type="PackedScene" uid="uid://7vvfh3uvv8u3" path="res://Scenes/rooms/miriRoom.tscn" id="19_fevyy"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_d1ilt"]
 panorama = ExtResource("1_hptm8")
@@ -801,9 +800,5 @@ transform = Transform3D(-0.15, 0, -1.31134e-08, 0, 0.15, 0, 1.31134e-08, 0, -0.1
 
 [node name="lamp" parent="lamp" unique_id=2105828261 instance=ExtResource("18_b3802")]
 transform = Transform3D(-0.00399737, 0, 0.0030035, 0, 0.005, 0, -0.0030035, 0, -0.00399737, -5.91204, 0.0690558, -11.3881)
-
-[node name="BuildingEntry2" parent="lamp" unique_id=909179939 instance=ExtResource("4_6iyac")]
-transform = Transform3D(0.647282, 0, 1.73841, 0, 1, 0, -0.76225, 0, 1.47621, -5.75365, 0.0794084, -11.2359)
-scene_to_load = ExtResource("19_fevyy")
 
 [editable path="grass"]
