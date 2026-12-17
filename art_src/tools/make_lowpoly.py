@@ -12,13 +12,17 @@ Steps:
 
 Env overrides: TRIS (30000), VOXEL (0.004), STRETCH (2.0), TEX (2048), TPOSE (1), ARM_ANGLE (40), WEIGHTS (auto|transfer)
 """
-import bpy, bmesh, math, mathutils, os, sys, time
+import bpy, bmesh, json, math, mathutils, os, sys, time
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 src, out, cid = os.path.abspath(argv[0]), os.path.abspath(argv[1]), argv[2]
 TRIS = int(os.environ.get('TRIS', '30000'))
 VOXEL = float(os.environ.get('VOXEL', '0.004'))
+CAGE = float(os.environ.get('CAGE', '0.03'))  # bake: how far outside the low mesh rays start
+RAY = float(os.environ.get('RAY', '0.08'))  # bake: max ray length
 STRETCH = float(os.environ.get('STRETCH', '2.0'))
+HIGH_STRETCH = float(os.environ.get('HIGH_STRETCH', '2.0'))
+WEB_SHADE = float(os.environ.get('WEB_SHADE', '0.7'))  # darken the armpit patch a little, like a shadow
 TEX = int(os.environ.get('TEX', '2048'))
 TPOSE = os.environ.get('TPOSE', '1') == '1'
 ARM_ANGLE = float(os.environ.get('ARM_ANGLE', '40'))  # degrees below horizontal; 0 = T-pose, 45 = A-pose
@@ -44,6 +48,25 @@ if arm.animation_data: arm.animation_data.action = None
 for pb in arm.pose.bones: pb.matrix_basis.identity()
 bpy.context.view_layer.update()
 
+# optional: move arm joints to measured positions (joints.json next to the output)
+jpath = os.path.join(out, 'joints.json')
+if os.path.exists(jpath):
+    import json
+    J = json.load(open(jpath, encoding='utf-8'))
+    only(arm); bpy.ops.object.mode_set(mode='EDIT')
+    eb = arm.data.edit_bones
+    inv = arm.matrix_world.inverted()
+    for side, sx in (('Left', 1), ('Right', -1)):
+        P = {k: inv @ mathutils.Vector((sx * v[0], v[1], v[2])) for k, v in J.items() if isinstance(v, list)}
+        eb[f'mixamorig:{side}Shoulder'].tail = P['Arm']
+        eb[f'mixamorig:{side}Arm'].head = P['Arm']; eb[f'mixamorig:{side}Arm'].tail = P['ForeArm']
+        eb[f'mixamorig:{side}ForeArm'].head = P['ForeArm']; eb[f'mixamorig:{side}ForeArm'].tail = P['Hand']
+        eb[f'mixamorig:{side}Hand'].head = P['Hand']; eb[f'mixamorig:{side}Hand'].tail = P['HandTail']
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for pb in arm.pose.bones: pb.matrix_basis.identity()
+    bpy.context.view_layer.update()
+    log('arm joints moved from', jpath)
+
 # 2. low-poly copy of the rest-pose surface
 low = high.copy(); low.data = high.data.copy(); low.name = cid; low.data.name = f'{cid}_mesh'
 sc.collection.objects.link(low)
@@ -67,6 +90,24 @@ if TPOSE:
         # Blender bone-heat weights on the clean low mesh; the sleeve then follows the arm
         only(low, arm, active=arm); bpy.ops.object.parent_set(type='ARMATURE_AUTO')
         for m in [x for x in low.modifiers if x.type == 'ARMATURE']: m.name = 'arm'
+        # keep torso cloth off the arm bones: below the armpit and inside the torso width
+        jp = os.path.join(out, 'joints.json')
+        JJ = json.load(open(jp, encoding='utf-8')) if os.path.exists(jp) else {}
+        if 'TorsoX' in JJ and 'ArmpitZ' in JJ:
+            inv = arm.matrix_world.inverted()
+            armg = [g.index for g in low.vertex_groups if any(k in g.name for k in ('Shoulder', 'Arm', 'Hand'))]
+            spine = low.vertex_groups.get('mixamorig:Spine2') or low.vertex_groups.get('mixamorig:Spine1')
+            fixed = 0
+            for v in low.data.vertices:
+                co = low.matrix_world @ v.co
+                if abs(co.x) < JJ['TorsoX'] and co.z < JJ['ArmpitZ']:
+                    w_arm = sum(g.weight for g in v.groups if g.group in armg)
+                    if w_arm > 0:
+                        for gi in armg: low.vertex_groups[gi].remove([v.index])
+                        if not any(g.weight > 0 for g in v.groups) and spine: spine.add([v.index], 1.0, 'REPLACE')
+                        fixed += 1
+            only(low); bpy.ops.object.mode_set(mode='WEIGHT_PAINT'); bpy.ops.object.vertex_group_normalize_all(lock_active=False); bpy.ops.object.mode_set(mode='OBJECT')
+            log('torso verts taken off the arm bones', fixed)
         # give the original the same weights so both deform identically for the bake
         for m in [x for x in high.modifiers if x.type == 'ARMATURE']: high.modifiers.remove(m)
         high.vertex_groups.clear(); transfer_weights(high, low)
@@ -75,6 +116,7 @@ if TPOSE:
         transfer_weights(low, high)
         am = low.modifiers.new('arm', 'ARMATURE'); am.object = arm
     rest_area = [p.area for p in low.data.polygons]
+    rest_area_high = [p.area for p in high.data.polygons]
     for side in ('Left', 'Right'):
         for b in ('Arm', 'ForeArm', 'Hand'):
             pb = arm.pose.bones[f'mixamorig:{side}{b}']
@@ -90,6 +132,47 @@ if TPOSE:
         only(o)
         for mod in [x for x in o.modifiers if x.type == 'ARMATURE']:
             bpy.ops.object.modifier_apply(modifier=mod.name)
+    # the stretched web on the original carries a smeared texture: paint it with the average colour around it
+    hb = bmesh.new(); hb.from_mesh(high.data); hb.faces.ensure_lookup_table()
+    hweb = {f for f in hb.faces if rest_area_high[f.index] > 1e-12 and f.calc_area() / rest_area_high[f.index] > HIGH_STRETCH}
+    src_img = None
+    for ms in high.material_slots:
+        if ms.material and ms.material.node_tree:
+            for n in ms.material.node_tree.nodes:
+                if n.type == 'TEX_IMAGE' and n.image and n.image.colorspace_settings.name.lower().startswith('srgb'):
+                    src_img = src_img or n.image
+    if hweb and src_img:
+        W, H = src_img.size; px = src_img.pixels[:]
+        uv = hb.loops.layers.uv.active
+        def sample(f):
+            u = sum(l[uv].uv.x for l in f.loops) / len(f.loops); v = sum(l[uv].uv.y for l in f.loops) / len(f.loops)
+            i = (int(min(max(v, 0), 0.9999) * H) * W + int(min(max(u, 0), 0.9999) * W)) * 4
+            return px[i], px[i + 1], px[i + 2]
+        # each connected patch gets the average colour of its own surroundings (shirt stays shirt, skin stays skin)
+        left = set(hweb); mats = {}; npatch = 0
+        while left:
+            seed = left.pop(); patch = {seed}; stack = [seed]
+            while stack:
+                f = stack.pop()
+                for e in f.edges:
+                    for g in e.link_faces:
+                        if g in left: left.discard(g); patch.add(g); stack.append(g)
+            ring = set(); frontier = set(patch)
+            for _ in range(4):
+                frontier = {g for f in frontier for e in f.edges for g in e.link_faces} - hweb - ring
+                ring |= frontier
+            if not ring: continue
+            cs = [sample(f) for f in ring]
+            col = tuple(round(((sum(c[k] for c in cs) / len(cs)) ** 2.2) * WEB_SHADE, 2) for k in range(3))
+            if col not in mats:
+                m = bpy.data.materials.new('web_flat'); m.use_nodes = True
+                m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*col, 1)
+                high.data.materials.append(m); mats[col] = len(high.data.materials) - 1
+            for f in patch: f.material_index = mats[col]
+            npatch += 1
+        hb.to_mesh(high.data)
+        log('web faces on original painted', len(hweb), 'patches', npatch, 'colours', len(mats))
+    hb.free()
     # 4. remove the stretched web on low and close the holes
     bm = bmesh.new(); bm.from_mesh(low.data); bm.faces.ensure_lookup_table()
     web = [f for f in bm.faces if rest_area[f.index] > 1e-12 and f.calc_area() / rest_area[f.index] > STRETCH]
@@ -168,7 +251,7 @@ for kind in ('basecolor', 'normal'):
     n = nt.nodes.new('ShaderNodeTexImage'); n.image = im
     imgs[kind], nodes[kind] = im, n
 sc.render.engine = 'CYCLES'; sc.cycles.samples = 4; sc.cycles.device = 'CPU'
-bk = sc.render.bake; bk.use_selected_to_active = True; bk.cage_extrusion = 0.03; bk.max_ray_distance = 0.08; bk.margin = 8
+bk = sc.render.bake; bk.use_selected_to_active = True; bk.cage_extrusion = CAGE; bk.max_ray_distance = RAY; bk.margin = 8
 only(high, low, active=low)
 for kind in ('basecolor', 'normal'):
     nt.nodes.active = nodes[kind]

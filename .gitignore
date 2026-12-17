@@ -2509,3 +2509,6 @@
 
 # Blender backup files
 *.blend1
+
+# Review renders for approval (not backed up)
+/art_src/review/
