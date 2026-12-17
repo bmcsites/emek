@@ -8,7 +8,7 @@
 script = ExtResource("1_screen")
 walk_polygons = Array[PackedVector2Array]([PackedVector2Array(0, 860, 2560, 860, 2560, 974, 0, 974), PackedVector2Array(530, 690, 765, 690, 765, 866, 530, 866), PackedVector2Array(1790, 690, 2035, 690, 2035, 866, 1790, 866)])
 exits = Array[Rect2]([Rect2(0, 850, 30, 140), Rect2(2530, 850, 30, 140), Rect2(530, 680, 235, 65), Rect2(1790, 680, 245, 65)])
-exit_targets = Array[String](["gate|from_cort", "club|from_cort", "building_row|from_cort|from_row_green", "building_row|from_cort|from_row_blue"])
+exit_targets = Array[String](["gate|from_cort", "club|from_cort", "building_row_1|from_cort", "building_row_2|from_cort"])
 
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -10

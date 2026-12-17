@@ -58,4 +58,4 @@ func _select_character(new_selection: TextureButton, char_id: String, hebrew_nam
 	GameState.selected_character = selected_character
 	GameState.selected_image_path = "res://Assets/hud/%s.png" % char_id  # ⬅️ כאן שמור את התמונה הקטנה להצגה ב־HUD
 func _on_start_pressed():
-	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+	get_tree().change_scene_to_file("res://Scenes/yard/room515.tscn")  # 2D: start in the character's own room (was main.tscn)

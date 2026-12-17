@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/yard/yard_screen.gd" id="1_screen"]
+[ext_resource type="Texture2D" path="res://Assets/backgrounds/rooms/room515.jpg" id="2_bg"]
+[ext_resource type="Script" path="res://Scripts/yard/player_2d.gd" id="3_player"]
+
+[node name="Room515" type="Node2D"]
+script = ExtResource("1_screen")
+walk_polygons = Array[PackedVector2Array]([PackedVector2Array(345, 270, 500, 270, 500, 640, 345, 640), PackedVector2Array(345, 450, 575, 450, 575, 640, 345, 640), PackedVector2Array(205, 600, 575, 600, 575, 700, 205, 700), PackedVector2Array(165, 690, 880, 690, 880, 810, 165, 810), PackedVector2Array(870, 300, 1145, 300, 1145, 645, 870, 645), PackedVector2Array(1140, 300, 1395, 300, 1395, 365, 1140, 365), PackedVector2Array(1390, 300, 1560, 300, 1560, 645, 1390, 645), PackedVector2Array(870, 640, 1070, 640, 1070, 810, 870, 810), PackedVector2Array(1440, 640, 1660, 640, 1660, 820, 1440, 820), PackedVector2Array(845, 800, 1000, 800, 1000, 885, 845, 885), PackedVector2Array(995, 790, 1650, 790, 1650, 1285, 995, 1285), PackedVector2Array(1490, 1280, 1645, 1280, 1645, 1440, 1490, 1440), PackedVector2Array(1440, 690, 2390, 690, 2390, 815, 1440, 815), PackedVector2Array(1905, 800, 2225, 800, 2225, 1190, 1905, 1190), PackedVector2Array(1905, 1180, 2150, 1180, 2150, 1350, 1905, 1350), PackedVector2Array(2000, 270, 2228, 270, 2228, 640, 2000, 640), PackedVector2Array(1935, 410, 2000, 410, 2000, 640, 1935, 640), PackedVector2Array(1985, 600, 2340, 600, 2340, 710, 1985, 710)])
+exits = Array[Rect2]([Rect2(1490, 1405, 155, 35)])
+exit_targets = Array[String](["building_row_1|from_515"])
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start_tziki" type="Marker2D" parent="Spawns"]
+position = Vector2(420, 560)
+metadata/facing = 1
+
+[node name="start_matos" type="Marker2D" parent="Spawns"]
+position = Vector2(2110, 560)
+metadata/facing = -1
+
+[node name="start_poti" type="Marker2D" parent="Spawns"]
+position = Vector2(2060, 1250)
+metadata/facing = 1
+
+[node name="from_row" type="Marker2D" parent="Spawns"]
+position = Vector2(1567, 1340)
+metadata/facing = 1
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(1567, 1000)
+script = ExtResource("3_player")
+height_px = 300.0
+
+[node name="Body" type="Sprite2D" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1280, 720)
+zoom = Vector2(0.75, 0.75)

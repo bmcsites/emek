@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/yard/yard_screen.gd" id="1_screen"]
+[ext_resource type="Texture2D" path="res://Assets/backgrounds/yard/building_row.jpg" id="2_bg"]
+[ext_resource type="Script" path="res://Scripts/yard/player_2d.gd" id="3_player"]
+
+[node name="BuildingRow2" type="Node2D"]
+script = ExtResource("1_screen")
+walk_polygons = Array[PackedVector2Array]([PackedVector2Array(0, 1062, 2560, 1062, 2560, 1245, 0, 1245), PackedVector2Array(297, 950, 430, 950, 430, 1066, 297, 1066), PackedVector2Array(1163, 950, 1297, 950, 1297, 1066, 1163, 1066), PackedVector2Array(2015, 950, 2145, 950, 2145, 1066, 2015, 1066), PackedVector2Array(300, 1241, 432, 1241, 432, 1440, 300, 1440), PackedVector2Array(1165, 1241, 1297, 1241, 1297, 1440, 1165, 1440), PackedVector2Array(2020, 1241, 2150, 1241, 2150, 1440, 2020, 1440)])
+exits = Array[Rect2]([Rect2(0, 1062, 25, 183)])
+exit_targets = Array[String](["cort|from_row_blue"])
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_cort" type="Marker2D" parent="Spawns"]
+position = Vector2(90, 1160)
+metadata/facing = 1
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(90, 1160)
+script = ExtResource("3_player")
+height_px = 320.0
+
+[node name="Body" type="Sprite2D" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1280, 720)
+zoom = Vector2(0.75, 0.75)
