@@ -46,6 +46,8 @@ func _ready() -> void:
 	var id := "matos"
 	if GameState.selected_character != null and is_instance_valid(GameState.selected_character):
 		id = str(GameState.selected_character.name)
+	if test_character != "":
+		id = test_character
 	body.centered = false
 	set_character(id)
 
@@ -55,9 +57,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
 		var ids := ART.keys()
 		set_character(ids[(ids.find(character_id) + 1) % ids.size()])
+		test_character = character_id
 
 
 var character_id := ""
+static var test_character := ""        ## set by F2, kept when moving between screens
 
 func set_character(id: String) -> void:
 	if not ART.has(id):
@@ -206,4 +210,4 @@ func _draw() -> void:
 	var lift := -body.position.y
 	var k := clampf(1.0 - lift / (jump_height * 2.0), 0.6, 1.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.32))
-	draw_circle(Vector2.ZERO, 46.0 * k, Color(0, 0, 0, 0.32 * k))
+	draw_circle(Vector2.ZERO, 46.0 * k * height_px / 230.0, Color(0, 0, 0, 0.32 * k))
