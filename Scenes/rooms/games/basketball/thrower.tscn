@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://vwtcmiir6x3"]
+
+[ext_resource type="Script" uid="uid://dc3jlv8fkk133" path="res://Scripts/thrower.gd" id="1_js28d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_34kj4"]
+
+[node name="Thrower" type="Node2D" unique_id=776826907]
+script = ExtResource("1_js28d")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1974093974]
+sprite_frames = SubResource("SpriteFrames_34kj4")
+
+[node name="BallSocket" type="Node2D" parent="." unique_id=1569329936]

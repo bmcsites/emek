@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cbdt4hjdlvm3v"]
+
+[ext_resource type="Script" uid="uid://dcovlorv6pfnp" path="res://Scenes/rooms/games/catch/catch_game_items.gd" id="1_g6c4h"]
+
+[node name="Item" type="Area2D" unique_id=324246518]
+script = ExtResource("1_g6c4h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=861230002]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2035299196]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

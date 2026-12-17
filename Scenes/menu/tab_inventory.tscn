@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cv68fwd5cktif"]
+
+[node name="TabInventory" type="Node2D" unique_id=616644444]
+
+[node name="Label" type="Label" parent="." unique_id=1227569951]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "tab inventory"

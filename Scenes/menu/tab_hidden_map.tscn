@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdoxil642ejmj"]
+
+[node name="TabHiddenMap" type="Node2D" unique_id=1821658092]
+
+[node name="Label" type="Label" parent="." unique_id=361405973]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "tab hidden map"

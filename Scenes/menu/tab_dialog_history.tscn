@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ci7ncd482acu2"]
+
+[node name="TabDialogHistory" type="Node2D" unique_id=611068092]
+
+[node name="Label" type="Label" parent="." unique_id=721000824]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "tab dialog history"

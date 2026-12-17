@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cwn62vmwcu0aj"]
+
+[ext_resource type="Script" uid="uid://bxd6vhlyp1fgk" path="res://Scripts/overlay_menu.gd" id="1_5g047"]
+[ext_resource type="Texture2D" uid="uid://bysjo77i5k61w" path="res://Assets/single/main-menu-bg.png" id="1_kdxkq"]
+[ext_resource type="Texture2D" uid="uid://c0uc81dne4hl7" path="res://Assets/single/map-button.png" id="2_5g047"]
+[ext_resource type="Texture2D" uid="uid://b4eobqey6lccu" path="res://Assets/single/dailog-icon.png" id="3_8os13"]
+[ext_resource type="Texture2D" uid="uid://g5aukty3xcyf" path="res://Assets/single/bof-icon.png" id="4_ex333"]
+[ext_resource type="Texture2D" uid="uid://dhl8o0pkfepg2" path="res://Assets/single/settings-icon.png" id="5_aoqw2"]
+[ext_resource type="Texture2D" uid="uid://bctict3ohrp45" path="res://Assets/single/save-icon.png" id="6_ui0t2"]
+[ext_resource type="Texture2D" uid="uid://b1i7kuhcxxfbq" path="res://Assets/single/exit-icon.png" id="7_fp84g"]
+
+[node name="OverlayMenu" type="CanvasLayer" unique_id=1033231739]
+script = ExtResource("1_5g047")
+
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=1560277244]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=48194833]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_kdxkq")
+
+[node name="TabContentArea" type="Control" parent="." unique_id=730284326]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 265.0
+offset_top = 253.0
+offset_right = 1005.0
+offset_bottom = 253.0
+
+[node name="LayoutContainer" type="VBoxContainer" parent="." unique_id=1351567686]
+offset_left = 32.0
+offset_top = 17.0
+offset_right = 572.0
+offset_bottom = 142.0
+
+[node name="TopBar" type="HBoxContainer" parent="LayoutContainer" unique_id=282685528]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TabMap" type="TextureButton" parent="LayoutContainer/TopBar" unique_id=452308140]
+layout_mode = 2
+texture_normal = ExtResource("2_5g047")
+
+[node name="TabDialog" type="TextureButton" parent="LayoutContainer/TopBar" unique_id=403793799]
+layout_mode = 2
+texture_normal = ExtResource("3_8os13")
+
+[node name="TabHiddenMap" type="TextureButton" parent="LayoutContainer/TopBar" unique_id=1061206002]
+layout_mode = 2
+texture_normal = ExtResource("4_ex333")
+
+[node name="TabInventory" type="TextureButton" parent="LayoutContainer/TopBar" unique_id=327077734]
+layout_mode = 2
+texture_normal = ExtResource("5_aoqw2")
+
+[node name="RightSideButtons" type="VBoxContainer" parent="." unique_id=239906978]
+offset_left = 1615.0
+offset_top = 25.0
+offset_right = 1885.0
+offset_bottom = 150.0
+
+[node name="TopRight" type="HBoxContainer" parent="RightSideButtons" unique_id=1038341825]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SaveButton" type="TextureButton" parent="RightSideButtons/TopRight" unique_id=1794172271]
+layout_mode = 2
+texture_normal = ExtResource("6_ui0t2")
+
+[node name="ExitButton" type="TextureButton" parent="RightSideButtons/TopRight" unique_id=518977924]
+layout_mode = 2
+texture_normal = ExtResource("7_fp84g")

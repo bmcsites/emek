@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cgq7dwi554v5s"]
+
+[ext_resource type="Texture2D" uid="uid://ouhia6fyl356" path="res://Assets/rooms/trow/roomB.jpg" id="1_fotf2"]
+[ext_resource type="Script" uid="uid://gb0a6cxu2vbt" path="res://Scripts/basketball.gd" id="1_ux7ct"]
+[ext_resource type="PackedScene" uid="uid://vwtcmiir6x3" path="res://Scenes/rooms/games/basketball/thrower.tscn" id="3_06aey"]
+[ext_resource type="PackedScene" uid="uid://pef1kcthjgky" path="res://Scenes/rooms/games/basketball/laundry_basket.tscn" id="4_52tws"]
+[ext_resource type="Texture2D" uid="uid://bf7oob4yr2p8h" path="res://Assets/single/bubble-chat-info.png" id="5_ually"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52tws"]
+bg_color = Color(0, 0.604732, 0.332082, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rddue"]
+font_size = 40
+
+[node name="basketball" type="Node2D" unique_id=1464749933]
+script = ExtResource("1_ux7ct")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=289572131]
+position = Vector2(960, 540)
+texture = ExtResource("1_fotf2")
+
+[node name="AimLine" type="Line2D" parent="." unique_id=180621211]
+
+[node name="Thrower" parent="." unique_id=1371931675 instance=ExtResource("3_06aey")]
+position = Vector2(237, 542)
+
+[node name="LaundryBasket" parent="." unique_id=60265086 instance=ExtResource("4_52tws")]
+position = Vector2(1710, 787)
+scale = Vector2(0.5, 0.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=291003050]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=68203102]
+offset_left = 1437.0
+offset_top = 54.0
+offset_right = 1576.0
+offset_bottom = 196.0
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=954579156]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "✅ נקודות: 0"
+horizontal_alignment = 2
+
+[node name="ThrowsLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1250541206]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "🏀 זריקות שנותרו: 30"
+horizontal_alignment = 2
+
+[node name="PowerBar" type="ProgressBar" parent="CanvasLayer" unique_id=783982493]
+offset_left = 42.0
+offset_top = 37.0
+offset_right = 242.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_52tws")
+max_value = 3000.0
+
+[node name="UIOverlay" type="Control" parent="." unique_id=652673668]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="bg" type="Sprite2D" parent="UIOverlay" unique_id=1412878033]
+position = Vector2(893, 477)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_ually")
+
+[node name="MessageLabel" type="Label" parent="UIOverlay" unique_id=606481121]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 346.0
+offset_right = 1475.0
+offset_bottom = 402.0
+text = "ניצחת כל הכבוד"
+label_settings = SubResource("LabelSettings_rddue")
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="UIOverlay" unique_id=1090127655]
+layout_mode = 0
+offset_left = 1066.0
+offset_top = 488.0
+offset_right = 1185.0
+offset_bottom = 538.0
+theme_override_font_sizes/font_size = 30
+text = "נסה שוב"
+
+[node name="ExitButton" type="Button" parent="UIOverlay" unique_id=831447414]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 483.0
+offset_right = 725.0
+offset_bottom = 533.0
+theme_override_font_sizes/font_size = 30
+text = "צא מהמשחק"
+
+[connection signal="pressed" from="UIOverlay/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="UIOverlay/ExitButton" to="." method="_on_exit_button_pressed"]

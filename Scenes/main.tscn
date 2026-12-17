@@ -1,0 +1,809 @@
+[gd_scene format=3 uid="uid://bqktyjmial5js"]
+
+[ext_resource type="PackedScene" uid="uid://cwn62vmwcu0aj" path="res://Scenes/overlay_menu.tscn" id="1_hibaj"]
+[ext_resource type="Texture2D" uid="uid://bc2gcq6c4qapw" path="res://Assets/sky/kloofendal_48d_partly_cloudy_puresky_4k.hdr" id="1_hptm8"]
+[ext_resource type="PackedScene" uid="uid://d16mg5en5ih3e" path="res://Scenes/UIOverlay.tscn" id="1_jkdf5"]
+[ext_resource type="PackedScene" uid="uid://j2mrpy1hpas0" path="res://Scenes/Player.tscn" id="2_6iyac"]
+[ext_resource type="PackedScene" uid="uid://bokojxmsk7iym" path="res://Assets/kenney/more/GLB format/grass-forest.glb" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dqcexaxcqtckt" path="res://buildings.tscn" id="3_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://b38biamhuj0v6" path="res://Assets/kenney/more/GLB format/grass.glb" id="3_kry3j"]
+[ext_resource type="PackedScene" uid="uid://dc2o2csd0m7fg" path="res://Scenes/BuildingEntry.tscn" id="4_6iyac"]
+[ext_resource type="PackedScene" uid="uid://b2t8euk14rug7" path="res://Scenes/rooms/Room515.tscn" id="6_b3802"]
+[ext_resource type="PackedScene" uid="uid://dgx5wc7pw47o4" path="res://road.tscn" id="6_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://xe5pmm4gtqc5" path="res://cars.tscn" id="7_jkdf5"]
+[ext_resource type="PackedScene" uid="uid://cubdb05xqd1rs" path="res://Scenes/rooms/ShiranRoom.tscn" id="7_wsu2k"]
+[ext_resource type="PackedScene" uid="uid://cuajly7xpdxl4" path="res://borders.tscn" id="8_6iyac"]
+[ext_resource type="Texture2D" uid="uid://ubvwutsni1bp" path="res://Assets/single/wood-sign.png" id="8_k12tt"]
+[ext_resource type="PackedScene" uid="uid://hd07a071viuy" path="res://guard.tscn" id="9_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://27vtvxyglaln" path="res://Assets/single/longBottom.glb" id="9_fevyy"]
+[ext_resource type="PackedScene" uid="uid://7uoucvg0uqdu" path="res://grass.tscn" id="10_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://cgq7dwi554v5s" path="res://Scenes/rooms/games/basketball/basketball.tscn" id="10_gt3je"]
+[ext_resource type="PackedScene" uid="uid://7wtmtn7c14m7" path="res://Scenes/rooms/taliRoom.tscn" id="10_pdsj5"]
+[ext_resource type="PackedScene" uid="uid://bnbwpquhpr6f4" path="res://Scenes/rooms/games/fight/battle_scene.tscn" id="12_ee4r6"]
+[ext_resource type="PackedScene" uid="uid://cki62axi0uoev" path="res://generator_shed.tscn" id="13_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://cje40yo70iw14" path="res://Assets/single/genie_lamp/lamp.glb" id="18_b3802"]
+[ext_resource type="PackedScene" uid="uid://7vvfh3uvv8u3" path="res://Scenes/rooms/miriRoom.tscn" id="19_fevyy"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_d1ilt"]
+panorama = ExtResource("1_hptm8")
+
+[sub_resource type="Sky" id="Sky_6iyac"]
+sky_material = SubResource("PanoramaSkyMaterial_d1ilt")
+
+[sub_resource type="Environment" id="Environment_d1ilt"]
+background_mode = 2
+background_energy_multiplier = 0.83
+sky = SubResource("Sky_6iyac")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hptm8"]
+size = Vector3(71.1892, 0.001, 71.216)
+
+[node name="main" type="Node3D" unique_id=2007408155]
+
+[node name="UiOverlay_tscn" parent="." unique_id=1716279573 instance=ExtResource("1_jkdf5")]
+
+[node name="OverlayMenu" parent="." unique_id=984725424 instance=ExtResource("1_hibaj")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1324052072]
+environment = SubResource("Environment_d1ilt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1091960653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.09432, 4.94538, 0)
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1972383993]
+transform = Transform3D(0.218229, 0, 0, 0, 0.725452, 0, 0, 0, 0.23124, -4.33521, -0.352803, -0.480998)
+mesh = SubResource("BoxMesh_bo1nx")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=908929882]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1727791087]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0.276885, 0.46, -0.100262)
+shape = SubResource("BoxShape3D_hptm8")
+
+[node name="Player" parent="." unique_id=1316017224 groups=["player"] instance=ExtResource("2_6iyac")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -1.134, 0.25, 0)
+
+[node name="trail" type="Node" parent="." unique_id=1321362026]
+process_priority = 1
+
+[node name="buildings" parent="." unique_id=1896282278 instance=ExtResource("3_fdnlq")]
+
+[node name="miran" type="Node" parent="buildings" unique_id=1606954084]
+
+[node name="BuildingEntry" parent="buildings/miran" unique_id=1115870214 instance=ExtResource("4_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.7828, -0.343786, 0.0794084, -6.54169)
+scene_to_load = ExtResource("7_wsu2k")
+
+[node name="Sprite3D" type="Sprite3D" parent="buildings/miran" unique_id=605643511]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.052, -0.341506, 0.787186, -6.66736)
+texture = ExtResource("8_k12tt")
+
+[node name="Label3D" type="Label3D" parent="buildings/miran/Sprite3D" unique_id=1540352790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0284863, -0.948641, -0.00149536)
+text = "בירן ומאקו"
+font_size = 250
+
+[node name="515" type="Node" parent="buildings" unique_id=1375402477]
+
+[node name="BuildingEntry2" parent="buildings/515" unique_id=116064869 instance=ExtResource("4_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.28063, 1.21954, 0.0794084, -6.57655)
+scene_to_load = ExtResource("6_b3802")
+
+[node name="Sprite3D2" type="Sprite3D" parent="buildings/515" unique_id=1587308431]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.052, 1.23689, 0.787186, -6.66736)
+texture = ExtResource("8_k12tt")
+
+[node name="Label3D" type="Label3D" parent="buildings/515/Sprite3D2" unique_id=948868440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0284863, -0.948641, -0.00149536)
+text = "515
+דירת הזוהמה"
+font_size = 200
+
+[node name="bas" type="Node" parent="buildings" unique_id=1689993534]
+
+[node name="BuildingEntry2" parent="buildings/bas" unique_id=2080829476 instance=ExtResource("4_6iyac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.28063, 2.81291, 0.0794084, -6.57655)
+scene_to_load = ExtResource("10_gt3je")
+
+[node name="Sprite3D2" type="Sprite3D" parent="buildings/bas" unique_id=973976323]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.052, 2.83026, 0.787186, -6.66736)
+texture = ExtResource("8_k12tt")
+
+[node name="Label3D" type="Label3D" parent="buildings/bas/Sprite3D2" unique_id=1573461534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0284863, -0.948641, -0.00149536)
+text = "נסיון כדורסל"
+font_size = 200
+
+[node name="tali" type="Node" parent="buildings" unique_id=1515786997]
+
+[node name="BuildingEntry2" parent="buildings/tali" unique_id=192394023 instance=ExtResource("4_6iyac")]
+transform = Transform3D(-1, 0, -1.99379e-07, 0, 1, 0, 8.74228e-08, 0, -2.28063, 0.801626, 0.0794084, -4.55921)
+scene_to_load = ExtResource("10_pdsj5")
+
+[node name="Sprite3D2" type="Sprite3D" parent="buildings/tali" unique_id=1963203056]
+transform = Transform3D(-0.05, 0, -4.54598e-09, 0, 0.05, 0, 4.37114e-09, 0, -0.052, 0.818976, 0.787186, -4.47294)
+texture = ExtResource("8_k12tt")
+
+[node name="Label3D" type="Label3D" parent="buildings/tali/Sprite3D2" unique_id=419160356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0284863, -0.948641, -0.00149536)
+text = "סאלי ותו"
+font_size = 200
+
+[node name="club" type="Node" parent="buildings" unique_id=368786762]
+
+[node name="longBottom" parent="buildings/club" unique_id=576183963 instance=ExtResource("9_fevyy")]
+transform = Transform3D(-0.3, 0, -2.62268e-08, 0, 0.3, 0, 2.62268e-08, 0, -0.3, -2.144, -0.4, 9.393)
+
+[node name="BuildingEntry2" parent="buildings/club" unique_id=671928 instance=ExtResource("4_6iyac")]
+transform = Transform3D(-1, 0, -2.9424e-07, 0, 1, 0, 8.74228e-08, 0, -3.36572, -2.10641, 0.0794084, 8.07894)
+scene_to_load = ExtResource("12_ee4r6")
+
+[node name="Sprite3D2" type="Sprite3D" parent="buildings/club" unique_id=158499638]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.052, -2.04709, 1.16243, 8.19998)
+texture = ExtResource("8_k12tt")
+
+[node name="Label3D" type="Label3D" parent="buildings/club/Sprite3D2" unique_id=2049860091]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.0284863, -0.948641, -0.00149536)
+text = "מועדון המעונות"
+font_size = 200
+
+[node name="trees" type="Node" parent="." unique_id=1348535455]
+
+[node name="trees1" type="Node" parent="trees" unique_id=1393101749]
+
+[node name="grass-forest3" parent="trees/trees1" unique_id=731848766 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.6121, -0.15, -8.118)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest4" parent="trees/trees1" unique_id=339203620 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.62515, -0.15, -8.118)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest5" parent="trees/trees1" unique_id=326476219 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.63554, -0.15, -8.118)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest6" parent="trees/trees1" unique_id=869000668 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.631329, -0.15, -8.118)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest7" parent="trees/trees1" unique_id=1952620409 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.482553, -0.15, -8.118)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest8" parent="trees/trees1" unique_id=521827933 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.482553, -0.15, -7.28309)
+metadata/_edit_lock_ = true
+
+[node name="grass2" parent="trees/trees1" unique_id=1562897713 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0288733, -0.15, -8.11145)
+metadata/_edit_lock_ = true
+
+[node name="grass3" parent="trees/trees1" unique_id=1154619164 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.14231, -0.15, -8.11145)
+metadata/_edit_lock_ = true
+
+[node name="grass4" parent="trees/trees1" unique_id=1360904201 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.12872, -0.15, -8.11145)
+metadata/_edit_lock_ = true
+
+[node name="grass5" parent="trees/trees1" unique_id=1781171577 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.05946, -0.15, -8.11145)
+metadata/_edit_lock_ = true
+
+[node name="grass6" parent="trees/trees1" unique_id=64342300 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.10126, -0.15, -8.11145)
+metadata/_edit_lock_ = true
+
+[node name="trees4" type="Node" parent="trees" unique_id=2053396454]
+
+[node name="grass-forest2" parent="trees/trees4" unique_id=1475784818 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.07672, -0.15, 3.22469)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest3" parent="trees/trees4" unique_id=1717045342 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.6121, -0.15, 3.22469)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest4" parent="trees/trees4" unique_id=164148141 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.62515, -0.15, 3.22469)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest5" parent="trees/trees4" unique_id=525912816 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.63554, -0.15, 3.22469)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest6" parent="trees/trees4" unique_id=1234931131 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.631329, -0.15, 3.22469)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest7" parent="trees/trees4" unique_id=717205703 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.482553, -0.15, 3.22469)
+metadata/_edit_lock_ = true
+
+[node name="grass2" parent="trees/trees4" unique_id=1143512058 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0288733, -0.15, 3.23124)
+metadata/_edit_lock_ = true
+
+[node name="grass3" parent="trees/trees4" unique_id=845660411 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.14231, -0.15, 3.23124)
+metadata/_edit_lock_ = true
+
+[node name="grass4" parent="trees/trees4" unique_id=1989813650 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.12872, -0.15, 3.23124)
+metadata/_edit_lock_ = true
+
+[node name="grass5" parent="trees/trees4" unique_id=1633585820 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.05946, -0.15, 3.23124)
+metadata/_edit_lock_ = true
+
+[node name="grass6" parent="trees/trees4" unique_id=1702752420 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.10124, -0.147355, 3.231)
+metadata/_edit_lock_ = true
+
+[node name="trees5" type="Node" parent="trees" unique_id=1032626091]
+
+[node name="grass-forest4" parent="trees/trees5" unique_id=23401823 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-3.4144e-08, 0, 0.925932, 0, 1.00378, 0, -0.781123, 0, -4.04738e-08, -2.90702, -0.145, 5.55557)
+
+[node name="grass-forest5" parent="trees/trees5" unique_id=447640693 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-3.4144e-08, 0, 0.925932, 0, 1.00378, 0, -0.781123, 0, -4.04738e-08, -3.82333, -0.145, 5.55557)
+
+[node name="grass-forest6" parent="trees/trees5" unique_id=1772559049 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-3.4144e-08, 0, 0.925932, 0, 1.00378, 0, -0.781123, 0, -4.04738e-08, -4.75316, -0.145, 5.55557)
+
+[node name="grass-forest7" parent="trees/trees5" unique_id=1636160882 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(-3.4144e-08, 0, 0.925932, 0, 1.00378, 0, -0.781123, 0, -4.04738e-08, -5.78454, -0.145, 5.55557)
+
+[node name="grass2" parent="trees/trees5" unique_id=1212002927 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-3.4144e-08, 0, 0.925932, 0, 1.00378, 0, -0.781123, 0, -4.04738e-08, -5.31099, -0.145, 5.56068)
+
+[node name="grass3" parent="trees/trees5" unique_id=1825116321 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-3.4144e-08, 0, 0.925932, 0, 1.00378, 0, -0.781123, 0, -4.04738e-08, -4.28002, -0.145, 5.56068)
+
+[node name="grass4" parent="trees/trees5" unique_id=572520593 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-3.4144e-08, 0, 0.925932, 0, 1.00378, 0, -0.781123, 0, -4.04738e-08, -3.36668, -0.145, 5.56068)
+
+[node name="grass5" parent="trees/trees5" unique_id=1965624810 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-0.781123, 0, -8.09475e-08, 0, 1.00378, 0, 6.82879e-08, 0, -0.925932, -5.91851, -0.149563, 5.93988)
+
+[node name="grass6" parent="trees/trees5" unique_id=819916037 instance=ExtResource("3_kry3j")]
+transform = Transform3D(-0.0166584, 0, -0.925721, 0, 1.00378, 0, 0.780945, 0, -0.0197466, -2.592, -0.19, 5.565)
+
+[node name="trees2" type="Node" parent="trees" unique_id=1542034062]
+
+[node name="grass-forest2" parent="trees/trees2" unique_id=1731201036 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75671, -0.15, -2.88239)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest3" parent="trees/trees2" unique_id=1796039701 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75726, -0.15, -2.88239)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest4" parent="trees/trees2" unique_id=1930106304 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77031, -0.15, -2.88239)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest5" parent="trees/trees2" unique_id=79544291 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.780696, -0.15, -2.88239)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest6" parent="trees/trees2" unique_id=674774843 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.223515, -0.15, -2.88239)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest7" parent="trees/trees2" unique_id=1834418279 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.376636, -0.15, -3.60103)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest8" parent="trees/trees2" unique_id=1308297681 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(0.919135, 0, -0.393942, 0, 1, 0, 0.393942, 0, 0.919135, -0.290454, -0.15, -3.91519)
+metadata/_edit_lock_ = true
+
+[node name="trees3" type="Node" parent="trees" unique_id=456782620]
+
+[node name="grass-forest2" parent="trees/trees3" unique_id=632606540 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25806, -0.15, -2.04569)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest8" parent="trees/trees3" unique_id=2110662091 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25806, -0.15, -2.9068)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest3" parent="trees/trees3" unique_id=429265283 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25861, -0.15, -2.04569)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest4" parent="trees/trees3" unique_id=1045533284 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.27165, -0.15, -2.04569)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest5" parent="trees/trees3" unique_id=405307899 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28204, -0.15, -2.04569)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest6" parent="trees/trees3" unique_id=1110696141 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.277833, -0.15, -2.04569)
+metadata/_edit_lock_ = true
+
+[node name="grass-forest7" parent="trees/trees3" unique_id=201169324 instance=ExtResource("2_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.263092, -0.15, -2.04569)
+metadata/_edit_lock_ = true
+
+[node name="road" parent="." unique_id=1562073087 instance=ExtResource("6_fdnlq")]
+
+[node name="cars" parent="." unique_id=88373366 instance=ExtResource("7_jkdf5")]
+
+[node name="borders" parent="." unique_id=24999500 instance=ExtResource("8_6iyac")]
+
+[node name="guard" parent="." unique_id=537364094 instance=ExtResource("9_d1ilt")]
+
+[node name="grass" parent="." unique_id=1834040251 instance=ExtResource("10_fdnlq")]
+
+[node name="grass" parent="grass" index="0" unique_id=1190029257]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.13965, -0.19, 6.41067)
+
+[node name="grass2" parent="grass" index="1" unique_id=1080639538]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.14153, -0.19, 7.41134)
+
+[node name="grass3" parent="grass" index="2" unique_id=667307895]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.29878, -0.19, 6.91244)
+
+[node name="grass4" parent="grass" index="3" unique_id=1827341616]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.58525, -0.19, 6.41388)
+
+[node name="grass5" parent="grass" index="4" unique_id=1869132564]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.00227, -0.19, 6.41362)
+
+[node name="grass13" parent="grass" index="5" unique_id=1781922316]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.40997, -0.19, 6.41362)
+
+[node name="grass6" parent="grass" index="6" unique_id=956381691]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.58273, -0.19, 8.38762)
+
+[node name="grass7" parent="grass" index="7" unique_id=1955499907]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.5782, -0.19, 7.39822)
+
+[node name="grass8" parent="grass" index="8" unique_id=1616954675]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.00696, -0.19, 8.38931)
+
+[node name="grass9" parent="grass" index="9" unique_id=859227585]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.1458, -0.19, 7.89848)
+
+[node name="grass14" parent="grass" index="10" unique_id=1879958088]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.427, -0.19, 8.38)
+
+[node name="grass10" parent="grass" index="11" unique_id=1875119269]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.15117, -0.19, 8.39177)
+
+[node name="grass11" parent="grass" index="12" unique_id=35032070]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.00762, -0.19, 7.41162)
+
+[node name="grass12" parent="grass" index="13" unique_id=1483173390]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.14441, -0.19, 6.91354)
+
+[node name="grass15" parent="grass" index="14" unique_id=658774814]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.81016, -0.19, 6.41067)
+
+[node name="grass16" parent="grass" index="15" unique_id=2024643860]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.81204, -0.19, 7.41134)
+
+[node name="grass17" parent="grass" index="16" unique_id=371756310]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.969294, -0.19, 6.91244)
+
+[node name="grass18" parent="grass" index="17" unique_id=1765660225]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.25576, -0.19, 6.41388)
+
+[node name="grass19" parent="grass" index="18" unique_id=463163916]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.672778, -0.19, 6.41362)
+
+[node name="grass20" parent="grass" index="19" unique_id=2102649350]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0804853, -0.19, 6.41362)
+
+[node name="grass21" parent="grass" index="20" unique_id=188295320]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.25324, -0.19, 8.38762)
+
+[node name="grass22" parent="grass" index="21" unique_id=881193026]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.24871, -0.19, 7.39822)
+
+[node name="grass23" parent="grass" index="22" unique_id=282847731]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.677471, -0.19, 8.38931)
+
+[node name="grass24" parent="grass" index="23" unique_id=1734644300]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.18369, -0.19, 7.89848)
+
+[node name="grass25" parent="grass" index="24" unique_id=640111815]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0975115, -0.19, 8.38)
+
+[node name="grass26" parent="grass" index="25" unique_id=507054910]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.82169, -0.19, 8.39177)
+
+[node name="grass27" parent="grass" index="26" unique_id=796110541]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.678133, -0.19, 7.41162)
+
+[node name="grass28" parent="grass" index="27" unique_id=106147955]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.185079, -0.19, 6.91354)
+
+[node name="grass29" parent="grass" index="28" unique_id=2073318276]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.14441, -0.19, 8.57344)
+
+[node name="grass30" parent="grass" index="29" unique_id=699005564]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.81204, -0.19, 9.07123)
+
+[node name="grass31" parent="grass" index="30" unique_id=875024689]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.969294, -0.19, 8.57234)
+
+[node name="grass32" parent="grass" index="31" unique_id=1372912670]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.25324, -0.19, 10.0475)
+
+[node name="grass33" parent="grass" index="32" unique_id=454734316]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.24871, -0.19, 9.05812)
+
+[node name="grass34" parent="grass" index="33" unique_id=533521182]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.677471, -0.19, 10.0492)
+
+[node name="grass35" parent="grass" index="34" unique_id=201303590]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.18369, -0.19, 9.55838)
+
+[node name="grass36" parent="grass" index="35" unique_id=1844862058]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0975115, -0.19, 10.0399)
+
+[node name="grass37" parent="grass" index="36" unique_id=1512895592]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.82169, -0.19, 10.0517)
+
+[node name="grass38" parent="grass" index="37" unique_id=1925711992]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.678133, -0.19, 9.07152)
+
+[node name="grass39" parent="grass" index="38" unique_id=1729131435]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.185079, -0.19, 8.57344)
+
+[node name="grass40" parent="grass" index="39" unique_id=147791468]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 2.1687, -0.19, 10.2556)
+
+[node name="grass41" parent="grass" index="40" unique_id=296763631]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 2.1687, -0.19, 9.68056)
+
+[node name="grass42" parent="grass" index="41" unique_id=407803954]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 2.1687, -0.19, 9.15523)
+
+[node name="grass43" parent="grass" index="42" unique_id=802969646]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.709757, -0.19, 6.41362)
+
+[node name="grass44" parent="grass" index="43" unique_id=1545840830]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.71445, -0.19, 8.38931)
+
+[node name="grass45" parent="grass" index="44" unique_id=1440123463]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.715112, -0.19, 7.41162)
+
+[node name="grass46" parent="grass" index="45" unique_id=974659723]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.482353, -0.19, 6.41067)
+
+[node name="grass47" parent="grass" index="46" unique_id=2066696070]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.480469, -0.19, 7.41134)
+
+[node name="grass48" parent="grass" index="47" unique_id=944238632]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.32322, -0.19, 6.91244)
+
+[node name="grass49" parent="grass" index="48" unique_id=682657886]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.03675, -0.19, 6.41388)
+
+[node name="grass50" parent="grass" index="49" unique_id=2021898977]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.61973, -0.19, 6.41362)
+
+[node name="grass51" parent="grass" index="50" unique_id=1493396557]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.21202, -0.19, 6.41362)
+
+[node name="grass52" parent="grass" index="51" unique_id=1810308121]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.03927, -0.19, 8.38762)
+
+[node name="grass53" parent="grass" index="52" unique_id=181801337]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.0438, -0.19, 7.39822)
+
+[node name="grass54" parent="grass" index="53" unique_id=192194019]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.61504, -0.19, 8.38931)
+
+[node name="grass55" parent="grass" index="54" unique_id=533771726]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.4762, -0.19, 7.89848)
+
+[node name="grass56" parent="grass" index="55" unique_id=1453298033]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.195, -0.19, 8.38)
+
+[node name="grass57" parent="grass" index="56" unique_id=251446149]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.470824, -0.19, 8.39177)
+
+[node name="grass58" parent="grass" index="57" unique_id=1017232347]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.61438, -0.19, 7.41162)
+
+[node name="grass59" parent="grass" index="58" unique_id=409574447]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.47759, -0.19, 6.91354)
+
+[node name="grass60" parent="grass" index="59" unique_id=1825379757]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.480469, -0.19, 9.07123)
+
+[node name="grass61" parent="grass" index="60" unique_id=704559280]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.32322, -0.19, 8.57234)
+
+[node name="grass62" parent="grass" index="61" unique_id=55306741]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.03927, -0.19, 10.0475)
+
+[node name="grass63" parent="grass" index="62" unique_id=2117690714]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.0438, -0.19, 9.05812)
+
+[node name="grass64" parent="grass" index="63" unique_id=269542518]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.61504, -0.19, 10.0492)
+
+[node name="grass65" parent="grass" index="64" unique_id=1171112699]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.4762, -0.19, 9.55838)
+
+[node name="grass66" parent="grass" index="65" unique_id=588654484]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.195, -0.19, 10.0399)
+
+[node name="grass67" parent="grass" index="66" unique_id=1052985505]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.470824, -0.19, 10.0517)
+
+[node name="grass68" parent="grass" index="67" unique_id=821579269]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.61438, -0.19, 9.07152)
+
+[node name="grass69" parent="grass" index="68" unique_id=1249511890]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.47759, -0.19, 8.57344)
+
+[node name="grass70" parent="grass" index="69" unique_id=1566949746]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -0.123805, -0.19, 10.2556)
+
+[node name="grass71" parent="grass" index="70" unique_id=345651877]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -0.123805, -0.19, 9.68056)
+
+[node name="grass72" parent="grass" index="71" unique_id=14614580]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -0.123805, -0.19, 9.15523)
+
+[node name="grass73" parent="grass" index="72" unique_id=827675019]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.1518, -0.19, 6.91244)
+
+[node name="grass74" parent="grass" index="73" unique_id=655763411]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.04061, -0.19, 6.41362)
+
+[node name="grass75" parent="grass" index="74" unique_id=674113688]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.443623, -0.19, 8.38931)
+
+[node name="grass76" parent="grass" index="75" unique_id=119716122]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.30478, -0.19, 7.89848)
+
+[node name="grass77" parent="grass" index="76" unique_id=650650231]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.442961, -0.19, 7.41162)
+
+[node name="grass78" parent="grass" index="77" unique_id=1773436954]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.30617, -0.19, 6.91354)
+
+[node name="grass79" parent="grass" index="78" unique_id=1004696288]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.64043, -0.19, 6.41067)
+
+[node name="grass80" parent="grass" index="79" unique_id=1588014767]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.48129, -0.19, 6.91244)
+
+[node name="grass81" parent="grass" index="80" unique_id=1919383131]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.19482, -0.19, 6.41388)
+
+[node name="grass149" parent="grass" index="81" unique_id=764417837]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.61117, -0.19, 5.67652)
+
+[node name="grass136" parent="grass" index="82" unique_id=963091229]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.13965, -0.19, 5.67651)
+
+[node name="grass137" parent="grass" index="83" unique_id=1788780698]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.58525, -0.19, 5.67972)
+
+[node name="grass138" parent="grass" index="84" unique_id=1914498299]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.00227, -0.19, 5.67946)
+
+[node name="grass139" parent="grass" index="85" unique_id=158318568]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.40997, -0.19, 5.67946)
+
+[node name="grass140" parent="grass" index="86" unique_id=117057796]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.81016, -0.19, 5.67651)
+
+[node name="grass141" parent="grass" index="87" unique_id=921969682]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.25576, -0.19, 5.67972)
+
+[node name="grass142" parent="grass" index="88" unique_id=630310418]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.672778, -0.19, 5.67946)
+
+[node name="grass143" parent="grass" index="89" unique_id=1949691645]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0804853, -0.19, 5.67946)
+
+[node name="grass144" parent="grass" index="90" unique_id=1285228998]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.709757, -0.19, 5.67946)
+
+[node name="grass145" parent="grass" index="91" unique_id=377648960]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.482353, -0.19, 5.67651)
+
+[node name="grass146" parent="grass" index="92" unique_id=689113847]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.03675, -0.19, 5.67972)
+
+[node name="grass147" parent="grass" index="93" unique_id=63787866]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.04061, -0.19, 5.67946)
+
+[node name="grass148" parent="grass" index="94" unique_id=524403069]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.19482, -0.19, 5.67972)
+
+[node name="grass135" parent="grass" index="95" unique_id=1418870188]
+transform = Transform3D(-0.596029, 0, 0.802963, 0, 1, 0, -0.802963, 0, -0.596029, -2.52289, -0.19, 5.7485)
+
+[node name="grass82" parent="grass" index="96" unique_id=643788794]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.7778, -0.19, 6.41362)
+
+[node name="grass83" parent="grass" index="97" unique_id=826512362]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.3701, -0.19, 6.41362)
+
+[node name="grass84" parent="grass" index="98" unique_id=1763680620]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.19734, -0.19, 8.38762)
+
+[node name="grass85" parent="grass" index="99" unique_id=1296826487]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.20187, -0.19, 7.39822)
+
+[node name="grass86" parent="grass" index="100" unique_id=1614366190]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.77311, -0.19, 8.38931)
+
+[node name="grass87" parent="grass" index="101" unique_id=141569205]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.63427, -0.19, 7.89848)
+
+[node name="grass88" parent="grass" index="102" unique_id=788280812]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.35307, -0.19, 8.38)
+
+[node name="grass89" parent="grass" index="103" unique_id=451495446]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.6289, -0.19, 8.39177)
+
+[node name="grass90" parent="grass" index="104" unique_id=1187133664]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.77245, -0.19, 7.41162)
+
+[node name="grass91" parent="grass" index="105" unique_id=768358490]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.63566, -0.19, 6.91354)
+
+[node name="grass92" parent="grass" index="106" unique_id=1849553275]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.63854, -0.19, 9.07123)
+
+[node name="grass93" parent="grass" index="107" unique_id=916677448]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.48129, -0.19, 8.57234)
+
+[node name="grass94" parent="grass" index="108" unique_id=1828924095]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.20187, -0.19, 9.05812)
+
+[node name="grass95" parent="grass" index="109" unique_id=1801724974]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.77311, -0.19, 10.0492)
+
+[node name="grass96" parent="grass" index="110" unique_id=843634506]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.63427, -0.19, 9.55838)
+
+[node name="grass97" parent="grass" index="111" unique_id=1175251592]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.6289, -0.19, 10.0517)
+
+[node name="grass98" parent="grass" index="112" unique_id=1409670774]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.77245, -0.19, 9.07152)
+
+[node name="grass99" parent="grass" index="113" unique_id=1149554691]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.63566, -0.19, 8.57344)
+
+[node name="grass100" parent="grass" index="114" unique_id=269553860]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -1.28188, -0.19, 10.2556)
+
+[node name="grass101" parent="grass" index="115" unique_id=162032380]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -1.28188, -0.19, 9.68056)
+
+[node name="grass102" parent="grass" index="116" unique_id=643512439]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -1.28188, -0.19, 9.15523)
+
+[node name="grass103" parent="grass" index="117" unique_id=411346367]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.74083, -0.19, 6.41362)
+
+[node name="grass104" parent="grass" index="118" unique_id=338547879]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.73613, -0.19, 8.38931)
+
+[node name="grass105" parent="grass" index="119" unique_id=1685483812]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.73547, -0.19, 7.41162)
+
+[node name="grass106" parent="grass" index="120" unique_id=189460229]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.93294, -0.19, 6.41067)
+
+[node name="grass107" parent="grass" index="121" unique_id=902114313]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.93105, -0.19, 7.41134)
+
+[node name="grass108" parent="grass" index="122" unique_id=2027853720]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.7738, -0.19, 6.91244)
+
+[node name="grass109" parent="grass" index="123" unique_id=1517271622]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.48733, -0.19, 6.41388)
+
+[node name="grass110" parent="grass" index="124" unique_id=1329369392]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.07031, -0.19, 6.41362)
+
+[node name="grass111" parent="grass" index="125" unique_id=307284899]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.66261, -0.19, 6.41362)
+
+[node name="grass112" parent="grass" index="126" unique_id=458911414]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.48985, -0.19, 8.38762)
+
+[node name="grass113" parent="grass" index="127" unique_id=758869502]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.49438, -0.19, 7.39822)
+
+[node name="grass114" parent="grass" index="128" unique_id=1535046270]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.06562, -0.19, 8.38931)
+
+[node name="grass115" parent="grass" index="129" unique_id=689857518]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.92678, -0.19, 7.89848)
+
+[node name="grass116" parent="grass" index="130" unique_id=640914873]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.64558, -0.19, 8.38)
+
+[node name="grass117" parent="grass" index="131" unique_id=1111865167]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.92141, -0.19, 8.39177)
+
+[node name="grass118" parent="grass" index="132" unique_id=1821611735]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.06496, -0.19, 7.41162)
+
+[node name="grass119" parent="grass" index="133" unique_id=1222499499]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.92817, -0.19, 6.91354)
+
+[node name="grass120" parent="grass" index="134" unique_id=1080331744]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.93105, -0.19, 9.07123)
+
+[node name="grass121" parent="grass" index="135" unique_id=1422111454]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.7738, -0.19, 8.57234)
+
+[node name="grass122" parent="grass" index="136" unique_id=1943904676]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.35805, -0.19, 10.0475)
+
+[node name="grass123" parent="grass" index="137" unique_id=113967995]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.49438, -0.19, 9.05812)
+
+[node name="grass124" parent="grass" index="138" unique_id=1488131827]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.06562, -0.19, 10.0492)
+
+[node name="grass125" parent="grass" index="139" unique_id=678111526]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.92678, -0.19, 9.55838)
+
+[node name="grass126" parent="grass" index="140" unique_id=38231267]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.64558, -0.19, 10.0399)
+
+[node name="grass134" parent="grass" index="141" unique_id=985942491]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.97878, -0.19, 10.0502)
+
+[node name="grass127" parent="grass" index="142" unique_id=1054790098]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.06496, -0.19, 9.07152)
+
+[node name="grass128" parent="grass" index="143" unique_id=802382582]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5.92817, -0.19, 8.57344)
+
+[node name="grass129" parent="grass" index="144" unique_id=310058158]
+transform = Transform3D(0.876054, 0, 0.482213, 0, 1, 0, -0.482213, 0, 0.876054, -3.91108, -0.19, 10.0328)
+
+[node name="grass132" parent="grass" index="145" unique_id=925499145]
+transform = Transform3D(0.876054, 0, 0.482213, 0, 1, 0, -0.482213, 0, 0.876054, -3.34139, -0.19, 10.0328)
+
+[node name="grass133" parent="grass" index="146" unique_id=803408616]
+transform = Transform3D(0.876054, 0, 0.482213, 0, 1, 0, -0.482213, 0, 0.876054, -4.83566, -0.19, 10.0421)
+
+[node name="grass130" parent="grass" index="147" unique_id=1438488758]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -3.57439, -0.19, 9.68056)
+
+[node name="grass131" parent="grass" index="148" unique_id=552724865]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -3.57439, -0.19, 9.15523)
+
+[node name="GeneratorShed" parent="." unique_id=570611026 instance=ExtResource("13_fdnlq")]
+transform = Transform3D(-0.15, 0, -1.31134e-08, 0, 0.15, 0, 1.31134e-08, 0, -0.15, 3.42308, 0, 9.67573)
+
+[node name="lamp" type="Node" parent="." unique_id=328636075]
+
+[node name="lamp" parent="lamp" unique_id=2105828261 instance=ExtResource("18_b3802")]
+transform = Transform3D(-0.00399737, 0, 0.0030035, 0, 0.005, 0, -0.0030035, 0, -0.00399737, -5.91204, 0.0690558, -11.3881)
+
+[node name="BuildingEntry2" parent="lamp" unique_id=909179939 instance=ExtResource("4_6iyac")]
+transform = Transform3D(0.647282, 0, 1.73841, 0, 1, 0, -0.76225, 0, 1.47621, -5.75365, 0.0794084, -11.2359)
+scene_to_load = ExtResource("19_fevyy")
+
+[editable path="grass"]

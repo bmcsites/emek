@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://pef1kcthjgky"]
+
+[ext_resource type="Script" uid="uid://dtejxf0154aeu" path="res://Scripts/laundry_basket.gd" id="1_2dtax"]
+[ext_resource type="Texture2D" uid="uid://cwlssbn6urfm0" path="res://Assets/single/basket.png" id="1_7m4kn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7m4kn"]
+size = Vector2(49.5538, 396.729)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2dtax"]
+size = Vector2(95, 2332)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2dtax"]
+radius = 7.2483
+
+[node name="LaundryBasket" type="Node2D" unique_id=642907019]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1130639754]
+position = Vector2(0, 3)
+texture = ExtResource("1_7m4kn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1057776558]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2031542370]
+position = Vector2(-291.705, 29.3773)
+rotation = -0.111196
+scale = Vector2(0.75862, 2.06656)
+shape = SubResource("RectangleShape2D_7m4kn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=920816932]
+position = Vector2(285.351, 14.2004)
+rotation = 0.116937
+scale = Vector2(0.76731, 2.04367)
+shape = SubResource("RectangleShape2D_7m4kn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1149513816]
+position = Vector2(455, -486)
+shape = SubResource("RectangleShape2D_2dtax")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2140476092]
+position = Vector2(-1548, -594)
+script = ExtResource("1_2dtax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1425731888]
+position = Vector2(1558, 236)
+scale = Vector2(27.6, 8.07912)
+shape = SubResource("CircleShape2D_2dtax")

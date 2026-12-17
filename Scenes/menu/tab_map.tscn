@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://h8v12ucvbp87"]
+
+[ext_resource type="Texture2D" uid="uid://dpohac2epj2b0" path="res://Assets/single/map-menu.jpg" id="1_icfgf"]
+[ext_resource type="Script" uid="uid://ctcxnpgt4cu0w" path="res://Scripts/tab_map.gd" id="1_xh0bg"]
+[ext_resource type="Texture2D" uid="uid://batvoct7hio3m" path="res://Assets/single/mark.png" id="2_ihy6w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icfgf"]
+bg_color = Color(0.277528, 0.277528, 0.277528, 1)
+
+[node name="TabMap" type="Node2D" unique_id=135177829]
+script = ExtResource("1_xh0bg")
+
+[node name="bg" type="CanvasLayer" parent="." unique_id=1149433067]
+
+[node name="TextEdit" type="Label" parent="." unique_id=2100656596]
+offset_right = 69.0
+offset_bottom = 23.0
+text = "tab map "
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1777052768]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_icfgf")
+
+[node name="AreaNames" type="Node2D" parent="." unique_id=1338954500]
+
+[node name="club" type="Label" parent="AreaNames" unique_id=1796042087]
+offset_left = 1252.0
+offset_top = 402.0
+offset_right = 1357.0
+offset_bottom = 425.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "מועדון המעונות"
+
+[node name="loti" type="Label" parent="AreaNames" unique_id=1629024181]
+offset_left = 1277.0
+offset_top = 10.0
+offset_right = 1376.0
+offset_bottom = 33.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "צריף אב הבית"
+
+[node name="guard" type="Label" parent="AreaNames" unique_id=102059090]
+offset_left = 45.0
+offset_top = 90.0
+offset_right = 144.0
+offset_bottom = 113.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "עמדת שמירה"
+horizontal_alignment = 1
+
+[node name="podol" type="Label" parent="AreaNames" unique_id=1378765763]
+offset_left = 45.0
+offset_top = 573.0
+offset_right = 144.0
+offset_bottom = 596.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "פודול הג'יני"
+horizontal_alignment = 1
+
+[node name="biran" type="Label" parent="AreaNames" unique_id=1988292226]
+offset_left = 212.0
+offset_top = 239.0
+offset_right = 311.0
+offset_bottom = 262.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "בירן ומאקו"
+horizontal_alignment = 1
+
+[node name="515" type="Label" parent="AreaNames" unique_id=268206120]
+offset_left = 212.0
+offset_top = 139.0
+offset_right = 311.0
+offset_bottom = 162.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "515"
+horizontal_alignment = 1
+
+[node name="may" type="Label" parent="AreaNames" unique_id=863852704]
+offset_left = 212.0
+offset_top = 38.0
+offset_right = 311.0
+offset_bottom = 61.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "מיא ולי"
+horizontal_alignment = 1
+
+[node name="sali" type="Label" parent="AreaNames" unique_id=2100988394]
+offset_left = 436.0
+offset_top = 237.0
+offset_right = 535.0
+offset_bottom = 260.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "סאלי ותו"
+horizontal_alignment = 1
+
+[node name="sado" type="Label" parent="AreaNames" unique_id=1009265289]
+offset_left = 432.0
+offset_top = 139.0
+offset_right = 531.0
+offset_bottom = 162.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "סאדו"
+horizontal_alignment = 1
+
+[node name="avi" type="Label" parent="AreaNames" unique_id=848361931]
+offset_left = 433.0
+offset_top = 37.0
+offset_right = 532.0
+offset_bottom = 60.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "אבי כזר"
+horizontal_alignment = 1
+
+[node name="yogev" type="Label" parent="AreaNames" unique_id=1987235974]
+offset_left = 626.0
+offset_top = 237.0
+offset_right = 725.0
+offset_bottom = 260.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "מבקש דברים"
+horizontal_alignment = 1
+
+[node name="stav" type="Label" parent="AreaNames" unique_id=1618225535]
+offset_left = 622.0
+offset_top = 139.0
+offset_right = 721.0
+offset_bottom = 162.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "סתיו ואאורה"
+horizontal_alignment = 1
+
+[node name="bonos" type="Label" parent="AreaNames" unique_id=1888218082]
+offset_left = 623.0
+offset_top = 37.0
+offset_right = 722.0
+offset_bottom = 60.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "בונוס"
+horizontal_alignment = 1
+
+[node name="makolet" type="Label" parent="AreaNames" unique_id=757832400]
+offset_left = 851.0
+offset_top = 237.0
+offset_right = 950.0
+offset_bottom = 260.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "מכולת"
+horizontal_alignment = 1
+
+[node name="kibos" type="Label" parent="AreaNames" unique_id=25697506]
+offset_left = 847.0
+offset_top = 139.0
+offset_right = 946.0
+offset_bottom = 162.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "מכבסה"
+horizontal_alignment = 1
+
+[node name="bonos2" type="Label" parent="AreaNames" unique_id=1075996071]
+offset_left = 848.0
+offset_top = 37.0
+offset_right = 947.0
+offset_bottom = 60.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icfgf")
+text = "בונוס2"
+horizontal_alignment = 1
+
+[node name="PlayerMarker" type="Sprite2D" parent="." unique_id=1709079021]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ihy6w")

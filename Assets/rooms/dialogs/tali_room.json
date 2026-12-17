@@ -1,0 +1,57 @@
+{
+  "start": {
+    "character": "מלי",
+    "text": "אדם צובר זכרונות כמו אשכים...",
+    "next": "hello2"
+  },
+  "hello2": {
+    "character": "תו",
+    "text": "{player_name} מה אתה עושה פה",
+    "next": "hello3"
+  },
+  "hello3": {
+    "character": "מלי",
+    "text": "בחודשי היין כמו קבב...",
+    "choices": [
+      {
+        "text": "את מתכוונת בחודשי ה*ין כמו חרמן ?",
+        "next": "offer_rizzla",
+        "requires_character": "פוטי"
+      },
+      {
+        "text": "מה קורה בנות ?",
+        "next": "offer_rizzla"
+      },
+      {
+        "text": "שיט שכחתי את הגיטרה",
+        "next": "offer_rizzla",
+        "requires_character": "מטוס"
+      },
+      {
+        "text": "ציקקקקיייי ציקקקייי ציקקייייייי",
+        "next": "no_rizzla",
+        "requires_character": "ציקי"
+      }
+    ]
+  },
+  "offer_rizzla": {
+    "character": "תו",
+    "text": "אם אתה פה אולי תשים את הבגדים בכביסה ?",
+    "type": "give_item",
+    "item": "rizzla",
+    "next": "end"
+  },
+  "no_rizzla": {
+    "character": "מלי",
+    "text": "אמרתי בחודשיייי הקיץץץץץ כמו חלב",
+    "next": "end"
+  },
+  "end": {
+    "character": "מלי",
+    "text": "צא לעבוד בחור צעיר אולי יהיה לך אשך זעיר",
+    "action": {
+      "type": "change_scene",
+      "scene": "res://Scenes/rooms/games/basketball/basketball.tscn"
+    }
+  }
+}

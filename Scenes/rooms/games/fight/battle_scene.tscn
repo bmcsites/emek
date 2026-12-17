@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bnbwpquhpr6f4"]
+
+[ext_resource type="Script" uid="uid://dp6hd6pwau0oe" path="res://Scripts/Fighter.gd" id="1_b25br"]
+[ext_resource type="Script" uid="uid://hmc7n1axrfks" path="res://Scripts/battle_scene.gd" id="1_hdvqd"]
+[ext_resource type="Texture2D" uid="uid://dyme2u7uypqy1" path="res://Assets/single/fight-bg.jpg" id="2_anwxn"]
+[ext_resource type="FontFile" uid="uid://de5ac0et8vkur" path="res://Assets/fonts/mk5style.ttf" id="4_3gnqe"]
+[ext_resource type="AudioStream" uid="uid://bu2wmvvlmlyym" path="res://Assets/Sounds/Midnight Rush.mp3" id="4_e5vbs"]
+[ext_resource type="PackedScene" uid="uid://dmxlffmyb5fqw" path="res://Scenes/rooms/games/fight/fight_player_hud.tscn" id="6_7upno"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7upno"]
+size = Vector2(333, 371)
+
+[node name="BattleScene" type="Node2D" unique_id=1539866816]
+script = ExtResource("1_hdvqd")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=269481628]
+position = Vector2(960, 540)
+texture = ExtResource("2_anwxn")
+metadata/_edit_lock_ = true
+
+[node name="Player1" type="Node2D" parent="." unique_id=325949523]
+position = Vector2(1406, 799)
+script = ExtResource("1_b25br")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player1" unique_id=1794533859]
+
+[node name="HitBox" type="Area2D" parent="Player1" unique_id=1851774998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1/HitBox" unique_id=1441165969]
+shape = SubResource("RectangleShape2D_7upno")
+
+[node name="Player2" type="Node2D" parent="." unique_id=665818913]
+position = Vector2(521, 799)
+script = ExtResource("1_b25br")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player2" unique_id=2058206963]
+
+[node name="HitBox" type="Area2D" parent="Player2" unique_id=753622498]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2/HitBox" unique_id=2068707671]
+shape = SubResource("RectangleShape2D_7upno")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=969541603]
+
+[node name="HealthBarPlayer1" type="TextureProgressBar" parent="UI" unique_id=249076049]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBarPlayer2" type="TextureProgressBar" parent="UI" unique_id=1000570906]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StartLabel" type="Label" parent="UI" unique_id=1584996340]
+offset_top = 120.0
+offset_right = 1920.0
+offset_bottom = 365.0
+theme_override_colors/font_color = Color(0.796078, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("4_3gnqe")
+theme_override_font_sizes/font_size = 200
+text = "firest round ! Fight"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=531997662]
+
+[node name="gameMusic" type="AudioStreamPlayer" parent="." unique_id=798357574]
+stream = ExtResource("4_e5vbs")
+volume_db = -5.476
+autoplay = true
+
+[node name="startEnd" type="AudioStreamPlayer" parent="." unique_id=335649036]
+
+[node name="topUI" type="CanvasLayer" parent="." unique_id=654763990]
+
+[node name="player1_UI" parent="topUI" unique_id=1686157550 instance=ExtResource("6_7upno")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -4.0
+grow_horizontal = 0
+
+[node name="player2_UI" parent="topUI" unique_id=1645576984 instance=ExtResource("6_7upno")]
+offset_right = 4.0
