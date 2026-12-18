@@ -17,7 +17,7 @@ var _character := ""
 var _count := -1
 var _toast: Label
 
-const BUTTONS := [["map", "מפה (Tab)"], ["settings", "הגדרות"], ["save", "שמירה"]]
+const BUTTONS := [["map", "מפה (M)"], ["settings", "הגדרות (Esc)"], ["save", "שמירה"]]
 const ICONS := "res://Assets/ui/icons/%s.png"
 const BUTTON_SIZE := Vector2(80, 80)
 

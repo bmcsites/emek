@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Settings window (autoload "SettingsMenu"), opened by the settings button next to the HUD.
 ## While it is open the game is paused. Buttons: keep playing, save, back to the start screen,
-## close the game. Esc also closes it. Built in code, in the colours of the HUD icons.
+## close the game. Esc opens it (outside screens) and closes it. Built in code, in the colours of the HUD icons.
 
 const START_SCENE := "res://Scenes/start.tscn"
 const CREAM := Color(0.98, 0.91, 0.76)
@@ -131,7 +131,19 @@ func _on_main_menu() -> void:
 	get_tree().change_scene_to_file(START_SCENE)
 
 
+## Esc: opens the window on the outside screens, and closes it again.
+## While the map is open, Esc is left to the map (it closes it).
 func _input(event: InputEvent) -> void:
-	if visible and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+	if not (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE):
+		return
+	if visible:
 		close()
 		get_viewport().set_input_as_handled()
+	elif not MapMenu.visible and _on_outside_screen():
+		open()
+		get_viewport().set_input_as_handled()
+
+
+func _on_outside_screen() -> bool:
+	var scene := get_tree().current_scene
+	return scene != null and scene.scene_file_path in OutsideMusic.OUTSIDE_SCENES

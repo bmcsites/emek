@@ -156,7 +156,7 @@ func _make_close_button() -> void:
 	var b := Button.new()
 	b.name = "Close"
 	b.text = "X"
-	b.tooltip_text = "סגירה (Tab / Esc)"
+	b.tooltip_text = "סגירה (M / Esc)"
 	b.size = Vector2(52, 52)
 	b.position = Vector2(6, 6)
 	b.focus_mode = Control.FOCUS_NONE
@@ -202,6 +202,9 @@ func _input(event: InputEvent) -> void:
 	if visible:
 		close()
 	else:
+		# Esc opens the settings window (SettingsMenu), not the map
+		if event.keycode == KEY_ESCAPE:
+			return
 		var scene := get_tree().current_scene
 		if scene == null or not PLACES.has(scene.scene_file_path):
 			return
