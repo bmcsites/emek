@@ -23,6 +23,7 @@ font_size = 60
 
 [sub_resource type="LabelSettings" id="LabelSettings_h74rr"]
 font_size = 40
+font_color = Color(0.25, 0.15, 0.07, 1)
 
 [node name="CatchGame" type="Node2D" unique_id=181329301]
 script = ExtResource("1_gqh4f")

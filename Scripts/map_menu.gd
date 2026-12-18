@@ -58,6 +58,14 @@ const VISIT_SCENES := {
 const GAME_LABELS := {"game_laundry": "basketball", "game_catch": "catch-game", "club": "fight"}
 const GAME_DONE_COLOR := Color(0.1, 0.5, 0.12)
 const GAME_OPEN_COLOR := Color(0, 0, 0)
+## the bag: 16 squares (2 rows of 8), inner rectangles in map pixels, filled in GameState.inventory order.
+## The bag fills from the right (top row first). Each item has a copy sized for a square in Assets/items/bag/<name>.png.
+const BAG_COLS := [[71, 169], [186, 281], [296, 388], [403, 492], [508, 595], [610, 699], [713, 799], [813, 904]]
+const BAG_ROWS := [[724, 802], [816, 895]]
+const BAG_ICON_DIR := "res://Assets/items/bag/%s.png"
+const BAG_PADDING := 4.0
+## F3 (test key, while the map is open): put all the catch-game items in the bag / take them out
+const TEST_ITEMS := ["rizla", "bang", "pin1", "ashtray", "bottle"]
 ## the three lines of the "game details" box (left, baseline y)
 const DETAIL_LINES := [Vector2(985, 716), Vector2(985, 765), Vector2(985, 814)]
 const DETAIL_WIDTH := 610.0
@@ -67,7 +75,8 @@ var _sheet: Control
 var _highlight: Node2D
 var _details: Array[Label] = []
 var _tween: Tween
-var _roof_labels := {}     ## room id -> Label
+var _roof_labels := {}
+var _bag_slots: Array[TextureRect] = []     ## room id -> Label
 var _scene: Node = null
 
 
@@ -124,6 +133,18 @@ func _build() -> void:
 		_sheet.add_child(l)
 		_roof_labels[id] = l
 
+	for row in BAG_ROWS:
+		for ci in range(BAG_COLS.size() - 1, -1, -1):   # right to left, like the Hebrew title
+			var col: Array = BAG_COLS[ci]
+			var t := TextureRect.new()
+			t.position = Vector2(col[0], row[0]) + Vector2(BAG_PADDING, BAG_PADDING)
+			t.size = Vector2(col[1] - col[0], row[1] - row[0]) - Vector2(BAG_PADDING, BAG_PADDING) * 2.0
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_sheet.add_child(t)
+			_bag_slots.append(t)
+
 	get_viewport().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
 
@@ -138,7 +159,18 @@ func _fit_to_screen() -> void:
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
-	if event.keycode not in [KEY_TAB, KEY_M, KEY_ESCAPE]:
+	if event.keycode not in [KEY_TAB, KEY_M, KEY_ESCAPE, KEY_F3]:
+		return
+	if event.keycode == KEY_F3:
+		if not visible:
+			return
+		for n in TEST_ITEMS:
+			if GameState.inventory.has(n):
+				GameState.inventory.erase(n)
+			else:
+				GameState.inventory.append(n)
+		_fill_bag()
+		get_viewport().set_input_as_handled()
 		return
 	if visible:
 		close()
@@ -183,8 +215,19 @@ func open() -> void:
 	_details[0].text = "דמות: %s" % NAMES[id]
 	_details[1].text = "מקום: %s" % place[1]
 	_details[2].text = "משימות: %d מתוך %d" % [HUD.count_completed_games(), HUD.TOTAL_GAMES]
+	_fill_bag()
 	visible = true
 	get_tree().paused = true
+
+
+func _fill_bag() -> void:
+	for i in _bag_slots.size():
+		var tex: Texture2D = null
+		if i < GameState.inventory.size():
+			var path := BAG_ICON_DIR % GameState.inventory[i]
+			if ResourceLoader.exists(path):
+				tex = load(path)
+		_bag_slots[i].texture = tex
 
 
 func close() -> void:

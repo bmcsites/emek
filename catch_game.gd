@@ -106,6 +106,10 @@ func save_mini_game_result() -> void:
 
 func show_win_screen() -> void:
 	message_label.text = "🎉 ניצחת!"
+	# winning gives the game's item (the rizla) once; it shows in the bag on the map
+	var got := GameState.give_game_rewards(game_name)
+	if not got.is_empty():
+		message_label.text += "\nקיבלת לתיק: " + ", ".join(got.map(func(i): return GameState.ITEM_NAMES.get(i, i)))
 	retry_button.show()
 	exit_button.show()
 	bg.show()

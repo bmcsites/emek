@@ -9,6 +9,18 @@ var mini_games_results := {}
 var rooms_visited: = {}
 
 var inventory: Array[String] = []
+## Hebrew names of the items (picture for the bag: Assets/items/bag/<id>.png)
+const ITEM_NAMES := {
+	"rizla": "ריזלה",
+	"bang": "באנג",
+	"pin1": "פין 1",
+	"ashtray": "מאפרה",
+	"bottle": "בקבוק",
+}
+## what each mini-game gives when it is won (key in mini_games_results -> item ids)
+const GAME_REWARDS := {
+	"catch-game": ["rizla"],
+}
 
 var last_known_position: Vector3 = Vector3.ZERO
 
@@ -22,6 +34,16 @@ func add_item(item_name: String) -> void:
 		print("נוסף לפריטים: ", item_name)
 	else:
 		print("הפריט כבר קיים: ", item_name)
+
+
+## gives the rewards of a won mini-game; returns the items that were new
+func give_game_rewards(game_name: String) -> Array[String]:
+	var got: Array[String] = []
+	for item in GAME_REWARDS.get(game_name, []):
+		if not inventory.has(item):
+			add_item(item)
+			got.append(item)
+	return got
 
 
 func has_item(item_name: String) -> bool:

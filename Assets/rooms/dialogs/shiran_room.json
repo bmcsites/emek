@@ -35,9 +35,7 @@
   },
   "offer_rizzla": {
     "character": "מאקו",
-    "text": "קיבלת גבר, שמתי לך בפאוץ גבררררר",
-    "type": "give_item",
-    "item": "rizzla",
+    "text": "אם תאסוף את כל הבלאגן שעשינו בחוץ אתמול בלילה תקבל ריזלה חדשה",
     "next": "end"
   },
   "no_rizzla": {
