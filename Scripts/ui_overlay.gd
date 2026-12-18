@@ -3,6 +3,7 @@ extends CanvasLayer
 ## the walking character's picture and name, and how many mini-games it has completed.
 ## Shown only on the outside screens (the same list as the outside music); hidden in the rooms,
 ## menus and mini-games. The fight has its own HUD.
+## Top-left, opposite the character: buttons for the map, settings and saving.
 
 const TOTAL_GAMES := 15
 const NAMES := {"poti": "פוטי", "matos": "מטוס", "tziki": "ציקי"}
@@ -14,10 +15,69 @@ const NAMES := {"poti": "פוטי", "matos": "מטוס", "tziki": "ציקי"}
 var _scene: Node = null
 var _character := ""
 var _count := -1
+var _toast: Label
+
+const BUTTONS := [["map", "מפה (Tab)"], ["settings", "הגדרות"], ["save", "שמירה"]]
+const ICONS := "res://Assets/ui/icons/%s.png"
+const BUTTON_SIZE := Vector2(80, 80)
 
 
 func _ready() -> void:
 	visible = false
+	_make_buttons()
+
+
+func _make_buttons() -> void:
+	var row := HBoxContainer.new()
+	row.name = "Buttons"
+	row.position = Vector2(24, 16)
+	row.add_theme_constant_override("separation", 10)
+	add_child(row)
+	for b in BUTTONS:
+		var btn := TextureButton.new()
+		btn.name = b[0]
+		btn.texture_normal = load(ICONS % b[0])
+		btn.ignore_texture_size = true
+		btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		btn.custom_minimum_size = BUTTON_SIZE
+		btn.tooltip_text = b[1]
+		# no keyboard focus: Space/Enter must stay the jump, not press the last clicked button
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.pivot_offset = BUTTON_SIZE / 2.0
+		btn.mouse_entered.connect(func(): btn.scale = Vector2(1.08, 1.08); btn.modulate = Color(1.15, 1.15, 1.15))
+		btn.mouse_exited.connect(func(): btn.scale = Vector2.ONE; btn.modulate = Color.WHITE)
+		btn.pressed.connect(_on_button.bind(b[0]))
+		row.add_child(btn)
+	_toast = Label.new()
+	_toast.position = Vector2(28, 104)
+	_toast.add_theme_font_size_override("font_size", 22)
+	_toast.add_theme_color_override("font_color", Color(1, 0.97, 0.88))
+	_toast.add_theme_color_override("font_outline_color", Color(0.25, 0.15, 0.07))
+	_toast.add_theme_constant_override("outline_size", 6)
+	_toast.modulate.a = 0.0
+	add_child(_toast)
+
+
+func _on_button(id: String) -> void:
+	match id:
+		"map":
+			MapMenu.open()
+		"settings":
+			SettingsMenu.open()
+		"save":
+			_show_toast("המשחק נשמר" if GameState.save_game() else "השמירה נכשלה")
+
+
+func show_toast(text: String) -> void:
+	_show_toast(text)
+
+
+func _show_toast(text: String) -> void:
+	_toast.text = text
+	var tw := create_tween()
+	tw.tween_property(_toast, "modulate:a", 1.0, 0.15)
+	tw.tween_interval(1.6)
+	tw.tween_property(_toast, "modulate:a", 0.0, 0.4)
 
 
 func _process(_delta: float) -> void:

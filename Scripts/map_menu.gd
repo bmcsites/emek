@@ -145,8 +145,33 @@ func _build() -> void:
 			_sheet.add_child(t)
 			_bag_slots.append(t)
 
+	_make_close_button()
+
 	get_viewport().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
+
+
+## round X at the map's top-left corner (Hebrew screens close on the left)
+func _make_close_button() -> void:
+	var b := Button.new()
+	b.name = "Close"
+	b.text = "X"
+	b.tooltip_text = "סגירה (Tab / Esc)"
+	b.size = Vector2(52, 52)
+	b.position = Vector2(6, 6)
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 28)
+	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(state, TEXT_COLOR)
+	for state in ["normal", "hover", "pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.98, 0.93, 0.8) if state == "normal" else Color(1.0, 0.86, 0.55)
+		sb.border_color = TEXT_COLOR
+		sb.set_border_width_all(4)
+		sb.set_corner_radius_all(26)
+		b.add_theme_stylebox_override(state, sb)
+	b.pressed.connect(close)
+	_sheet.add_child(b)
 
 
 func _fit_to_screen() -> void:
@@ -160,6 +185,8 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	if event.keycode not in [KEY_TAB, KEY_M, KEY_ESCAPE, KEY_F3]:
+		return
+	if SettingsMenu.visible:
 		return
 	if event.keycode == KEY_F3:
 		if not visible:

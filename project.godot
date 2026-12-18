@@ -21,6 +21,7 @@ GameState="*res://Scripts/GameState.gd"
 OutsideMusic="*res://Scripts/outside_music.gd"
 HUD="*res://Scenes/UIOverlay.tscn"
 MapMenu="*res://Scripts/map_menu.gd"
+SettingsMenu="*res://Scripts/settings_menu.gd"
 
 [display]
 

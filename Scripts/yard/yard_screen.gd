@@ -31,11 +31,20 @@ func _ready() -> void:
 	if OS.get_environment("YARD_DEBUG") == "1":
 		show_walk_area = true
 	_place_player()
+	# אאאקורה walks around the outside screens (not inside rooms)
+	if scene_file_path in OutsideMusic.OUTSIDE_SCENES:
+		AkuraNpc.spawn(self, player, walk_polygons)
 	_make_fade()
 	queue_redraw()
 
 
 func _place_player() -> void:
+	if GameState.load_position != Vector2.INF:
+		# opened from a saved game: stand where the save was made
+		player.position = GameState.load_position
+		GameState.load_position = Vector2.INF
+		next_spawn = ""
+		return
 	var spawns := get_node_or_null("Spawns")
 	if spawns == null or spawns.get_child_count() == 0:
 		return
