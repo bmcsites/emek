@@ -29,6 +29,35 @@ const PLACES := {
 	"res://Scenes/rooms/ShiranRoom.tscn": ["row1", "החדר של בירן"],
 }
 const NAMES := {"poti": "פוטי", "matos": "מטוס", "tziki": "ציקי"}
+## names written on the map once the place was visited (an id in GameState.rooms_visited):
+## id -> [centre on the map, text]. In each building row the left building has the flats and the
+## building facing it has the game (or riddle) of the flat on the same floor.
+## Green row: bottom floor = left door, middle = middle door, top = right door. Blue row: not decided yet.
+const MAP_LABELS := {
+	"sali": [Vector2(500, 154), "תו ומלי"],
+	"515": [Vector2(500, 98), "515"],
+	"biran": [Vector2(500, 46), "בירן ומאקו"],
+	"game_laundry": [Vector2(713, 154), "כדורסל"],
+	"game_catch": [Vector2(713, 46), "תפיסת חפצים"],
+	"club": [Vector2(1500, 402), "מועדון קרב"],
+	"server": [Vector2(1555, 158), "חפירה"],
+	"tunnel": [Vector2(1578, 536), "מעבר\nתת קרקעי"],
+	"booth": [Vector2(96, 128), "הבוטקה"],
+}
+## scenes that mark a place as visited when they open (taliRoom and ShiranRoom mark themselves)
+const VISIT_SCENES := {
+	"res://Scenes/yard/room515.tscn": "515",
+	"res://Scenes/rooms/games/basketball/basketball.tscn": "game_laundry",
+	"res://Scenes/rooms/games/catch/catch_game.tscn": "game_catch",
+	"res://Scenes/rooms/games/fight/battle_scene.tscn": "club",
+	"res://Scenes/yard/gate.tscn": "booth",
+}
+## map labels that are games: label id -> key in GameState.mini_games_results[<character>].
+## The name turns green once the walking character finished the game successfully
+## ("completed" or "won"); a game that was only started is written in black.
+const GAME_LABELS := {"game_laundry": "basketball", "game_catch": "catch-game", "club": "fight"}
+const GAME_DONE_COLOR := Color(0.1, 0.5, 0.12)
+const GAME_OPEN_COLOR := Color(0, 0, 0)
 ## the three lines of the "game details" box (left, baseline y)
 const DETAIL_LINES := [Vector2(985, 716), Vector2(985, 765), Vector2(985, 814)]
 const DETAIL_WIDTH := 610.0
@@ -38,6 +67,8 @@ var _sheet: Control
 var _highlight: Node2D
 var _details: Array[Label] = []
 var _tween: Tween
+var _roof_labels := {}     ## room id -> Label
+var _scene: Node = null
 
 
 func _ready() -> void:
@@ -77,6 +108,22 @@ func _build() -> void:
 		_sheet.add_child(l)
 		_details.append(l)
 
+	for id in MAP_LABELS:
+		var r: Array = MAP_LABELS[id]
+		var l := Label.new()
+		l.text = r[1]
+		l.size = Vector2(120, 26 * (r[1].count("\n") + 1))
+		l.position = r[0] - l.size / 2.0
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", 16)
+		l.add_theme_color_override("font_color", TEXT_COLOR)
+		l.add_theme_color_override("font_outline_color", Color(0.98, 0.93, 0.8))
+		l.add_theme_constant_override("outline_size", 6)
+		l.visible = false
+		_sheet.add_child(l)
+		_roof_labels[id] = l
+
 	get_viewport().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
 
@@ -103,7 +150,30 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+func _character_id() -> String:
+	var id: String = GameState.selected_name_eng
+	return id if NAMES.has(id) else "matos"
+
+
+func _process(_delta: float) -> void:
+	var scene := get_tree().current_scene
+	if scene == _scene:
+		return
+	_scene = scene
+	if scene and VISIT_SCENES.has(scene.scene_file_path):
+		GameState.rooms_visited[VISIT_SCENES[scene.scene_file_path]] = true
+
+
 func open() -> void:
+	var id_char := _character_id()
+	var results: Dictionary = GameState.mini_games_results.get(id_char, {})
+	for id in _roof_labels:
+		var l: Label = _roof_labels[id]
+		l.visible = GameState.rooms_visited.has(id)
+		if GAME_LABELS.has(id):
+			var data = results.get(GAME_LABELS[id], {})
+			var done: bool = typeof(data) == TYPE_DICTIONARY and (data.get("completed", false) or data.get("won", false))
+			l.add_theme_color_override("font_color", GAME_DONE_COLOR if done else GAME_OPEN_COLOR)
 	var path := get_tree().current_scene.scene_file_path
 	var place: Array = PLACES[path]
 	_show_area(place[0])
