@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/poti_eng_hud.png-643c5c863d810a64c07745381091
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.85

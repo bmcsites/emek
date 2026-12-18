@@ -10,11 +10,11 @@ extends Node2D
 ## After dance_delay seconds without moving, a dance loop plays from res://Assets/characters/dance/<id>/dance_01.png ...
 ## (same slicer, anchored at the feet). A character without dance frames just keeps standing.
 
-@export var speed := 520.0            ## background pixels per second
+@export var speed := 450.0            ## background pixels per second
 @export var jump_height := 100.0
 @export var jump_time := 0.6
 @export var height_px := 230.0        ## character height in background pixels
-@export var walk_fps := 11.0
+@export var walk_fps := 14.0
 @export var dance_delay := 3.0         ## seconds without moving before the dance starts
 @export var dance_fps := 10.0
 
