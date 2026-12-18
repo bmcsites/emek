@@ -9,8 +9,17 @@ var selected_name: String = ""
 @onready var name_label = $SelectedPreview/name_label
 @onready var start_button = $SelectedPreview/start_button
 @onready var sound_player = $character_sound_player
+@onready var preview: Control = $SelectedPreview
+
+## size of the screen the characters, label and button were laid out for
+const DESIGN_SIZE := Vector2(1536, 1024)
 
 func _ready():
+	# the background (full screen, keeps its proportions) covers the whole screen;
+	# the characters and the button fit in the middle, scaled without distortion
+	get_viewport().size_changed.connect(_fit_to_screen)
+	_fit_to_screen()
+
 	# טוען טקסטורות לכל הדמויות
 	set_character_textures(poti, "poti")
 	set_character_textures(matos, "matos")
@@ -25,6 +34,12 @@ func _ready():
 	start_button.disabled = true
 	start_button.pressed.connect(_on_start_pressed)
 	name_label.text = "בחר שחקן"
+
+func _fit_to_screen() -> void:
+	var screen := get_viewport().get_visible_rect().size
+	var k := minf(screen.x / DESIGN_SIZE.x, screen.y / DESIGN_SIZE.y)
+	preview.scale = Vector2(k, k)
+	preview.position = (screen - DESIGN_SIZE * k) / 2.0
 
 func set_character_textures(button: TextureButton, char_id: String):
 	button.texture_normal = load("res://Assets/Character_selection/%s1.png" % char_id)

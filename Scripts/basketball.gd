@@ -108,5 +108,8 @@ func _on_retry_button_pressed() -> void:
 	get_tree().reload_current_scene()
 	ui_overlay.visible = false
 
+## The laundry game is played in Tav and Mali's apartment (taliRoom), the left-hand door of
+## building row 1; leaving puts the player back on the path in front of that door.
 func _on_exit_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/yard/room515.tscn")
+	load("res://Scripts/yard/yard_screen.gd").next_spawn = "from_tali"
+	get_tree().change_scene_to_file("res://Scenes/yard/building_row_1.tscn")

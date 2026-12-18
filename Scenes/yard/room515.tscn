@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Scripts/yard/yard_screen.gd" id="1_screen"]
 [ext_resource type="Texture2D" path="res://Assets/backgrounds/rooms/room515.jpg" id="2_bg"]
 [ext_resource type="Script" path="res://Scripts/yard/player_2d.gd" id="3_player"]
+[ext_resource type="AudioStream" path="res://Assets/music/rooms/515music.ogg" id="4_music"]
 
 [node name="Room515" type="Node2D"]
 script = ExtResource("1_screen")
@@ -43,3 +44,8 @@ height_px = 300.0
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(1280, 720)
 zoom = Vector2(0.75, 0.75)
+
+[node name="RoomMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_music")
+volume_db = -6.0
+autoplay = true

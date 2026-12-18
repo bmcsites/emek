@@ -4,6 +4,8 @@ extends Node2D
 
 func _ready():
 	var name = GameState.selected_name_eng
+	if not name in ["matos", "poti", "tziki"]:
+		name = "matos"   # opened without choosing a character (tests)
 	load_frames(name)
 
 func load_frames(character_name: String):

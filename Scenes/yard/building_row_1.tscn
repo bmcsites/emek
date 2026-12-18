@@ -7,8 +7,8 @@
 [node name="BuildingRow1" type="Node2D"]
 script = ExtResource("1_screen")
 walk_polygons = Array[PackedVector2Array]([PackedVector2Array(0, 1062, 2560, 1062, 2560, 1245, 0, 1245), PackedVector2Array(297, 950, 430, 950, 430, 1066, 297, 1066), PackedVector2Array(1163, 950, 1297, 950, 1297, 1066, 1163, 1066), PackedVector2Array(2015, 950, 2145, 950, 2145, 1066, 2015, 1066), PackedVector2Array(300, 1241, 432, 1241, 432, 1440, 300, 1440), PackedVector2Array(1165, 1241, 1297, 1241, 1297, 1440, 1165, 1440), PackedVector2Array(2020, 1241, 2150, 1241, 2150, 1440, 2020, 1440)])
-exits = Array[Rect2]([Rect2(0, 1062, 25, 183), Rect2(1163, 950, 134, 30)])
-exit_targets = Array[String](["cort|from_row_green", "room515|from_row"])
+exits = Array[Rect2]([Rect2(0, 1062, 25, 183), Rect2(1163, 950, 134, 30), Rect2(2015, 950, 130, 30), Rect2(297, 950, 133, 30)])
+exit_targets = Array[String](["cort|from_row_green", "room515|from_row", "res://Scenes/rooms/ShiranRoom.tscn", "res://Scenes/rooms/taliRoom.tscn"])
 
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -10
@@ -23,6 +23,14 @@ metadata/facing = 1
 
 [node name="from_515" type="Marker2D" parent="Spawns"]
 position = Vector2(1230, 1110)
+metadata/facing = 1
+
+[node name="from_biran" type="Marker2D" parent="Spawns"]
+position = Vector2(2080, 1110)
+metadata/facing = -1
+
+[node name="from_tali" type="Marker2D" parent="Spawns"]
+position = Vector2(365, 1110)
 metadata/facing = 1
 
 [node name="Player" type="Node2D" parent="."]
