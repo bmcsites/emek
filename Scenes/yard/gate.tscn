@@ -7,8 +7,8 @@
 [node name="Gate" type="Node2D"]
 script = ExtResource("1_screen")
 walk_polygons = Array[PackedVector2Array]([PackedVector2Array(1505, 250, 1785, 250, 1785, 1440, 1505, 1440)])
-exits = Array[Rect2]([Rect2(1505, 1405, 280, 35)])
-exit_targets = Array[String](["cort|from_gate"])
+exits = Array[Rect2]([Rect2(1505, 1405, 280, 35), Rect2(1505, 250, 280, 30)])
+exit_targets = Array[String](["cort|from_gate", "res://Scenes/rooms/games/run/run_game.tscn"])
 
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -10
@@ -19,6 +19,10 @@ centered = false
 
 [node name="from_cort" type="Marker2D" parent="Spawns"]
 position = Vector2(1645, 1330)
+metadata/facing = -1
+
+[node name="from_run" type="Marker2D" parent="Spawns"]
+position = Vector2(1645, 340)
 metadata/facing = -1
 
 [node name="Player" type="Node2D" parent="."]
