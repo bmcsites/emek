@@ -28,7 +28,7 @@ const PLACES := {
 	"res://Scenes/rooms/taliRoom.tscn": ["row1", "החדר של תו ומלי"],
 	"res://Scenes/rooms/ShiranRoom.tscn": ["row1", "החדר של בירן"],
 }
-const NAMES := {"poti": "פוטי", "matos": "מטוס", "tziki": "ציקי"}
+const NAMES := GameState.CHARACTER_NAMES
 ## names written on the map once the place was visited (an id in GameState.rooms_visited):
 ## id -> [centre on the map, text]. In each building row the left building has the flats and the
 ## building facing it has the game (or riddle) of the flat on the same floor.

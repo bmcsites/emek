@@ -161,8 +161,8 @@ func _random_point() -> Vector2:
 
 
 func _player_name() -> String:
-	var names: Dictionary = HUD.NAMES if HUD else {}
-	return names.get(GameState.selected_name_eng, GameState.selected_name)
+	var n := GameState.character_name(GameState.selected_name_eng)
+	return n if n != "" else GameState.selected_name
 
 
 func _process(delta: float) -> void:

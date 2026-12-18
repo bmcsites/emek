@@ -26,9 +26,9 @@ func _ready():
 	set_character_textures(tziki, "tziki")
 
 	# מחבר לחיצות
-	poti.pressed.connect(func(): _select_character(poti, "poti", "פוטי"))
-	matos.pressed.connect(func(): _select_character(matos, "matos", "מטוס"))
-	tziki.pressed.connect(func(): _select_character(tziki, "tziki", "ציקי"))
+	poti.pressed.connect(func(): _select_character(poti, "poti", GameState.character_name("poti")))
+	matos.pressed.connect(func(): _select_character(matos, "matos", GameState.character_name("matos")))
+	tziki.pressed.connect(func(): _select_character(tziki, "tziki", GameState.character_name("tziki")))
 
 	# הכפתור כבוי עד שיבחרו דמות
 	start_button.disabled = true

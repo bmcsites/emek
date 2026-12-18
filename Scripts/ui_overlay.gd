@@ -6,7 +6,7 @@ extends CanvasLayer
 ## Top-left, opposite the character: buttons for the map, settings and saving.
 
 const TOTAL_GAMES := 15
-const NAMES := {"poti": "פוטי", "matos": "מטוס", "tziki": "ציקי"}
+const NAMES := GameState.CHARACTER_NAMES
 
 @onready var panel: TextureRect = $Panel
 @onready var name_label: Label = $Panel/name_label

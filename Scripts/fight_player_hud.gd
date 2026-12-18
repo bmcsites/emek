@@ -10,12 +10,7 @@ func setup(name_eng: String, is_eng_side: bool) -> void:
 		suffix = "_eng_hud.png"
 
 	var image_path := "res://Assets/hud/%s%s" % [name_eng, suffix]
-	if name_eng == 'poti':
-		name_label.text = 'פותי'
-	if name_eng == 'matos':
-		name_label.text = 'מטוס'
-	if name_eng == 'tziki':
-		name_label.text = 'ציקי'
+	name_label.text = GameState.character_name(name_eng)
 
 	if FileAccess.file_exists(image_path):
 		var texture = load(image_path)

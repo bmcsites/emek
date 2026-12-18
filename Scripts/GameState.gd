@@ -8,6 +8,16 @@ var selected_image_path := ""
 var mini_games_results := {}
 var rooms_visited: = {}
 
+## the main characters' names, the one place they are written: every screen reads them from here
+## (character select, HUD, map, fight HUD, Akura). Dialog JSON "requires_character" must match these.
+const CHARACTER_NAMES := {"poti": "פוטי", "matos": "מטוס", "tziki": "ציקי"}
+
+
+## Hebrew name of a character id ("" if unknown)
+func character_name(id: String) -> String:
+	return CHARACTER_NAMES.get(id, "")
+
+
 var inventory: Array[String] = []
 ## Hebrew names of the items (picture for the bag: Assets/items/bag/<id>.png)
 const ITEM_NAMES := {
